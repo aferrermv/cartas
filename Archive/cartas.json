@@ -2645,6 +2645,10 @@
           "message": "Habilidad de Toque de Persival: Elige un Aliado oponente que haya atacado o bloqueado para barajar."
         },
         "trigger": "onEnterPlay",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Guerra de Talismanes"
+        },
         "id_habilidad": "toque_de_persival_effect"
       }
     ]
@@ -2769,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.6.4",
+    "pack_version": "3.6.5",
     "habilidades": []
   },
   {
@@ -92663,12 +92667,13 @@
           "then": {
             "effect": {
               "type": "searchAndShuffleIntoDeck",
+              "zone": "cementerio",
+              "count": 1,
+              "query": {
+                "type": "*"
+              },
               "prompt": "Elige 1 carta de tu Cementerio para barajar en tu Mazo Castillo.",
-              "canCancel": true,
-              "searchQuery": {
-                "type": "*",
-                "zone": "cementerio"
-              }
+              "canCancel": true
             }
           },
           "type": "millCards",
@@ -126408,7 +126413,7 @@
         "id_habilidad": "oro_fiodhain_scry",
         "trigger": "activatable",
         "phase": "any",
-        "listensForEvent": "onCardEnterPlay",
+        "listensForEvent": "onSelfPlayCard",
         "eventCondition": {
           "type": "Talisman"
         },

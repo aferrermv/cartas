@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.6.6",
+    "pack_version": "3.6.7",
     "habilidades": []
   },
   {
@@ -16346,6 +16346,7 @@
               "type": "Aliado",
               "isOther": true
             },
+            "isOther": true,
             "controller": "self"
           },
           "keyword": "unblockable",
@@ -16357,44 +16358,35 @@
       },
       {
         "effect": {
-          "type": "addMarkerToSelf",
-          "marker": "can_draw_in_final_phase",
-          "duration": "endOfTurn"
+          "type": "chooseOne",
+          "prompt": "Habilidad de Merenptah: ¿Quieres robar 1 carta?",
+          "options": [
+            {
+              "id": "merenptah_draw_1",
+              "action": {
+                "type": "drawCards",
+                "count": 1
+              },
+              "description": "Robar 1 carta"
+            },
+            {
+              "id": "merenptah_no_draw",
+              "action": {},
+              "description": "No robar"
+            }
+          ]
         },
         "trigger": "onDealCombatDamageToDeck",
-        "isHidden": true,
         "condition": {
           "type": "wasPlayedThisTurn"
         },
         "oncePerTurn": true,
-        "id_habilidad": "merenptah_set_draw_flag",
+        "id_habilidad": "merenptah_combat_damage_draw",
         "eventCondition": {
-          "hasMarker": "merenptah_target_for_draw"
-        }
-      },
-      {
-        "phase": "Final",
-        "effect": {
-          "type": "drawCards",
-          "count": 1
+          "type": "hasMarker",
+          "marker": "merenptah_target_for_draw"
         },
-        "trigger": "activatable",
-        "condition": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "isInZone",
-              "zone": "field"
-            },
-            {
-              "type": "hasMarker",
-              "marker": "can_draw_in_final_phase"
-            }
-          ]
-        },
-        "description": "Si ese Aliado hace daño al Mazo Castillo oponente este turno, puedes robar una carta en la Fase Final.",
-        "oncePerTurn": true,
-        "id_habilidad": "merenptah_final_phase_draw"
+        "description": "Si ese Aliado hace daño al Mazo Castillo oponente este turno, puedes robar una carta."
       }
     ]
   },
@@ -41766,6 +41758,7 @@
               "type": "Aliado",
               "isOther": true
             },
+            "isOther": true,
             "controller": "self"
           },
           "keyword": "unblockable",
@@ -41777,44 +41770,35 @@
       },
       {
         "effect": {
-          "type": "addMarkerToSelf",
-          "marker": "can_draw_in_final_phase",
-          "duration": "endOfTurn"
+          "type": "chooseOne",
+          "prompt": "Habilidad de Merenptah: ¿Quieres robar 1 carta?",
+          "options": [
+            {
+              "id": "merenptah_draw_1",
+              "action": {
+                "type": "drawCards",
+                "count": 1
+              },
+              "description": "Robar 1 carta"
+            },
+            {
+              "id": "merenptah_no_draw",
+              "action": {},
+              "description": "No robar"
+            }
+          ]
         },
         "trigger": "onDealCombatDamageToDeck",
-        "isHidden": true,
         "condition": {
           "type": "wasPlayedThisTurn"
         },
         "oncePerTurn": true,
-        "id_habilidad": "merenptah_set_draw_flag",
+        "id_habilidad": "merenptah_combat_damage_draw",
         "eventCondition": {
-          "hasMarker": "merenptah_target_for_draw"
-        }
-      },
-      {
-        "phase": "Final",
-        "effect": {
-          "type": "drawCards",
-          "count": 1
+          "type": "hasMarker",
+          "marker": "merenptah_target_for_draw"
         },
-        "trigger": "activatable",
-        "condition": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "isInZone",
-              "zone": "field"
-            },
-            {
-              "type": "hasMarker",
-              "marker": "can_draw_in_final_phase"
-            }
-          ]
-        },
-        "description": "Si ese Aliado hace daño al Mazo Castillo oponente este turno, puedes robar una carta en la Fase Final.",
-        "oncePerTurn": true,
-        "id_habilidad": "merenptah_final_phase_draw"
+        "description": "Si ese Aliado hace daño al Mazo Castillo oponente este turno, puedes robar una carta."
       }
     ],
     "tier": "medio"
@@ -75557,8 +75541,7 @@
           "transformTo": {
             "tipo": "Aliado",
             "fuerza": 2,
-            "coste_oro": 2,
-            "canAttackOnEnterPlay": true
+            "coste_oro": 2
           },
           "addAbilities": [
             {
@@ -75615,16 +75598,8 @@
         },
         "trigger": "activatable_with_costs",
         "condition": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "isInZone",
-              "zone": "goldReserve"
-            },
-            {
-              "type": "wasNotPlayedThisTurn"
-            }
-          ]
+          "type": "isInZone",
+          "zone": "goldReserve"
         },
         "description": "En tu Fase de Vigilia, puedes nombrar una Raza. Luego, puedes pagar 2 Oros para convertir este Oro desde tu Reserva en un Aliado de coste y Fuerza 2 y de la raza nombrada hasta la Fase Final. Si hace daño al Mazo Castillo oponente, puedes desterrar hasta 2 cartas de un Cementerio.",
         "id_habilidad": "milano_negro_transform_main"
@@ -108598,7 +108573,7 @@
     "expansion": "El Reto",
     "rareza": "Rework",
     "fecha_creacion": null,
-    "fuerza": 2,
+    "fuerza": 3,
     "raza": "Caballero",
     "leyenda": null,
     "danio": null,

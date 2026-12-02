@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.6.7",
+    "pack_version": "3.6.8",
     "habilidades": []
   },
   {
@@ -3770,7 +3770,7 @@
     ],
     "tier": "bajo"
   },
-   {
+  {
     "id": 58,
     "nombre": "Rey Arturo Pendragon",
     "tipo": "Aliado",
@@ -84212,7 +84212,7 @@
   },
   {
     "id": 2071,
-    "nombre": "Beni Hassam",
+    "nombre": "Benni Hassam",
     "tipo": "Totem",
     "coste_oro": 4,
     "imagen_url": "/img/store/cartas/benihassam.webp",
@@ -130011,7 +130011,7 @@
     "nombre": "Daga de Bote",
     "tipo": "Arma",
     "coste_oro": 1,
-    "imagen_url": "/img/nuevasCartas/MYL-1596.webp",
+    "imagen_url": "/img/store/cartas/myl1596.webp",
     "habilidad_texto_descriptivo": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado.",
     "descripcion": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado.",
     "expansion": "Dominios de Ra",
@@ -130056,6 +130056,7 @@
         },
         "description": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado."
       }
-    ]
+    ],
+    "tier": "muy bajo"
   }
 ]

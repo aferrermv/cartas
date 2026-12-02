@@ -3770,6 +3770,93 @@
     ],
     "tier": "bajo"
   },
+   {
+    "id": 58,
+    "nombre": "Rey Arturo Pendragon",
+    "tipo": "Aliado",
+    "coste_oro": 4,
+    "imagen_url": "/img/gift/reyarturonoviembre/reyarturobase.webp",
+    "visualEffect": "arturoSpecialEntrance",
+    "habilidad_texto_descriptivo": "Unica. Tus demas Aliados de raza Caballero ganan 2 a la Fuerza. Cuando entra en juego, puedes jugar un Aliado o Arma de coste 2 o menos de tu cementerio sin pagar su coste. En cada fase de Agrupacion tu oponente bota 2 cartas.",
+    "descripcion": null,
+    "expansion": "Espada Sagrada",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": 4,
+    "raza": "Caballero",
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "statBuff",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 2
+            }
+          ],
+          "target": {
+            "query": {
+              "raza": "Caballero",
+              "type": "Aliado"
+            },
+            "isOther": true,
+            "controller": "self"
+          }
+        },
+        "trigger": "continuous",
+        "description": "Tus demás Aliados de raza Caballero ganan 2 a la Fuerza.",
+        "id_habilidad": "arturo_lord_effect"
+      },
+      {
+        "effect": {
+          "type": "searchAndPlayAllyOrWeapon",
+          "prompt": "Elige un Aliado o Arma de coste 2 o menos de tu Cementerio para jugar sin pagar su coste.",
+          "searchQuery": {
+            "cost": {
+              "value": 2,
+              "operator": "<="
+            },
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Cuando entra en juego, puedes jugar un Aliado o Arma de coste 2 o menos de tu cementerio sin pagar su coste.",
+        "id_habilidad": "arturo_enter_play"
+      },
+      {
+        "phase": "Principal",
+        "trigger": "onPhaseStart",
+        "resolvesInstantly": true,
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "playerDoesNotHaveRestriction",
+              "restrictionType": "skipPhase",
+              "phase": "Agrupacion"
+            }
+          ]
+        },
+        "effect": {
+          "type": "millCards",
+          "count": 2,
+          "target": "opponent"
+        },
+        "description": "En cada fase de Agrupación, tu oponente bota 2 cartas.",
+        "id_habilidad": "arturo_agrupacion_mill"
+      }
+    ],
+    "tier": "medio"
+  },
   {
     "id": 30,
     "nombre": "Plaga",
@@ -13351,6 +13438,8 @@
                         },
                         "condition": {
                           "type": "playerHasInHand",
+                          "amount": 1,
+                          "comparison": "greaterOrEqual",
                           "query": {
                             "raza": "Licantropo",
                             "type": "Aliado"
@@ -15858,36 +15947,17 @@
         "id_habilidad": "lanza_ramses_on_damage",
         "trigger": "onDealCombatDamageToDeck",
         "condition": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "isPlayerTurn"
-            },
-            {
-              "type": "playerHasInGraveyard",
-              "query": {
-                "type": "*"
-              },
-              "amount": 1,
-              "comparison": "greaterOrEqual"
-            }
-          ]
+          "type": "isPlayerTurn"
         },
         "effect": {
-          "type": "chooseAndShuffle",
+          "type": "searchAndShuffleIntoDeck",
           "zone": "cementerio",
+          "count": 1,
+          "query": {
+            "type": "*"
+          },
+          "canCancel": false,
           "prompt": "Habilidad de Lanza de Ramsés: Elige una carta de tu Cementerio para barajar.",
-          "options": [
-            {
-              "id": "shuffle_one",
-              "query": {
-                "type": "*"
-              },
-              "maxCount": 1,
-              "minCount": 1,
-              "description": "Barajar 1 carta de tu Cementerio"
-            }
-          ],
           "then": {
             "effect": {
               "type": "chooseAndBanish",
@@ -15902,8 +15972,7 @@
               },
               "canCancel": true
             }
-          },
-          "continueOnFail": true
+          }
         },
         "description": "Cuando el portador haga daño al mazo castillo oponente, baraja una carta de tu Cementerio en tu Mazo Castillo. Luego, puedes desterrar una carta del cementerio oponente."
       }
@@ -21730,13 +21799,16 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "onEnterPlay",
-        "description": "Cancela el ataque oponente."
+        "trigger": "onOpponentDeclareAttack",
+        "description": "Cancela el ataque oponente.",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       },
       {
         "costs": [
@@ -21748,12 +21820,11 @@
             "type": "banishSelf"
           }
         ],
-        "phase": "Bloqueo",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "activatable_with_costs",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
           "type": "isInZone",
           "zone": "cementerio"
@@ -22577,7 +22648,7 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
+        "trigger": "onOpponentDeclareAttack",
         "effect": {
           "then": {
             "effect": {
@@ -22588,8 +22659,11 @@
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "onEnterPlay",
-        "description": "Cancela el ataque oponente. Luego, tu oponente bota tantas cartas como fuerza tenga el Aliado de mayor fuerza que controle."
+        "description": "Cancela el ataque oponente. Luego, tu oponente bota tantas cartas como fuerza tenga el Aliado de mayor fuerza que controle.",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       }
     ]
   },
@@ -38912,7 +38986,6 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
         "effect": {
           "then": {
             "effect": {
@@ -38942,9 +39015,13 @@
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "onEnterPlay",
+        "trigger": "onOpponentDeclareAttack",
         "descripcion": "Cancela un ataque oponente. Puedes buscar una carta de Arma en tu Mazo Castillo y jugarla sin pagar su coste.",
-        "id_habilidad": "hititas_cancel_and_search"
+        "id_habilidad": "hititas_cancel_and_search",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       }
     ]
   },
@@ -50536,7 +50613,7 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
+        "trigger": "onOpponentDeclareAttack",
         "effect": {
           "then": {
             "effect": {
@@ -50547,8 +50624,11 @@
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "onEnterPlay",
-        "description": "Cancela el ataque oponente. Luego, tu oponente bota tantas cartas como fuerza tenga el Aliado de mayor fuerza que controle."
+        "description": "Cancela el ataque oponente. Luego, tu oponente bota tantas cartas como fuerza tenga el Aliado de mayor fuerza que controle.",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       }
     ],
     "tier": "medio"
@@ -74741,12 +74821,11 @@
         "cost": {
           "type": "destroySelf"
         },
-        "phase": "Guerra de Talismanes",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "activatable",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
           "type": "isInZone",
           "zone": "field"
@@ -82851,9 +82930,55 @@
           },
           "requiresChoice": true
         },
+        "trigger": "onOpponentDeclareAttack",
+        "descripcion": "Cancela el ataque o bloqueo de un Aliado oponente. Luego, puedes robar 1 carta.",
+        "id_habilidad": "hechizo_niebla_cancel_attack",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
+      },
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "chooseOne",
+              "prompt": "¿Quieres robar 1 carta por el efecto de Hechizo de Niebla?",
+              "options": [
+                {
+                  "id": "hechizo_niebla_draw_yes",
+                  "action": {
+                    "type": "drawCards",
+                    "count": 1
+                  },
+                  "description": "Sí, robar 1 carta"
+                },
+                {
+                  "id": "hechizo_niebla_draw_no",
+                  "action": {},
+                  "description": "No, gracias"
+                }
+              ]
+            }
+          },
+          "type": "targetAndCancelAttackOrDefense",
+          "prompt": "Elige un Aliado oponente para cancelar su ataque o bloqueo.",
+          "target": {
+            "zone": [
+              "attack",
+              "defense"
+            ],
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          },
+          "requiresChoice": true
+        },
         "trigger": "onEnterPlay",
         "descripcion": "Cancela el ataque o bloqueo de un Aliado oponente. Luego, puedes robar 1 carta.",
-        "id_habilidad": "hechizo_niebla_cancel_combat"
+        "id_habilidad": "hechizo_niebla_cancel_combat",
+        "phase": "Guerra de Talismanes"
       }
     ],
     "tier": "medio"
@@ -85097,33 +85222,42 @@
             {
               "id": "maelstrom_shuffle_aliado",
               "action": {
-                "type": "shuffleAllMatching",
-                "query": {
-                  "type": "Aliado"
-                },
-                "controller": "any"
+                "type": "executeMassRemoval",
+                "destination": "mazoCastillo",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "any"
+                }
               },
               "description": "Barajar todos los Aliados"
             },
             {
               "id": "maelstrom_shuffle_arma",
               "action": {
-                "type": "shuffleAllMatching",
-                "query": {
-                  "type": "Arma"
-                },
-                "controller": "any"
+                "type": "executeMassRemoval",
+                "destination": "mazoCastillo",
+                "target": {
+                  "query": {
+                    "type": "Arma"
+                  },
+                  "controller": "any"
+                }
               },
               "description": "Barajar todas las Armas"
             },
             {
               "id": "maelstrom_shuffle_totem",
               "action": {
-                "type": "shuffleAllMatching",
-                "query": {
-                  "type": "Totem"
-                },
-                "controller": "any"
+                "type": "executeMassRemoval",
+                "destination": "mazoCastillo",
+                "target": {
+                  "query": {
+                    "type": "Totem"
+                  },
+                  "controller": "any"
+                }
               },
               "description": "Barajar todos los Tótems"
             }
@@ -99456,8 +99590,16 @@
         },
         "trigger": "onPhaseStart",
         "condition": {
-          "type": "isInZone",
-          "zone": "field"
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
         },
         "descripcion": "Al comienzo de tu Fase de Vigilia, bota dos cartas.",
         "id_habilidad": "goblins_navidenos_mill_on_phase_start",
@@ -100629,13 +100771,16 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
         "effect": {
           "type": "cancelAttackThenOpponentPlacesOnBottom",
           "prompt": "Elige uno de tus Aliados para ponerlo en la parte inferior de tu Mazo Castillo:"
         },
-        "trigger": "onEnterPlay",
-        "description": "Cancela el Ataque oponente. Luego, tu oponente elige uno de sus Aliados y lo pone en la parte inferior del Mazo Castillo de su dueño."
+        "trigger": "onOpponentDeclareAttack",
+        "description": "Cancela el Ataque oponente. Luego, tu oponente elige uno de sus Aliados y lo pone en la parte inferior del Mazo Castillo de su dueño.",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       }
     ],
     "tier": "muy bajo"
@@ -108300,7 +108445,6 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
         "effect": {
           "type": "targetAndCancelAttackOrDefense",
           "prompt": "Elige un Aliado atacante oponente para que vuelva a la Línea de Defensa.",
@@ -108315,19 +108459,10 @@
           },
           "requiresChoice": true
         },
-        "trigger": "activatable",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
-          "type": "and",
-          "conditions": [
-            {
-              "type": "isInZone",
-              "zone": "field"
-            },
-            {
-              "type": "currentPhase",
-              "phase": "Bloqueo"
-            }
-          ]
+          "type": "isInZone",
+          "zone": "field"
         },
         "description": "En respuesta a la declaración de ataque oponente (Fase de Bloqueo) y una vez por turno, elige un Aliado atacante para que vuelva a la Línea de Defensa.",
         "oncePerTurn": true,
@@ -110059,8 +110194,7 @@
     "salud": null,
     "habilidades": [
       {
-        "phase": "Bloqueo",
-        "trigger": "activatable_with_costs",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
           "type": "isInZone",
           "zone": "field"
@@ -126862,13 +126996,16 @@
     "habilidades": [
       {
         "id_habilidad": "kawarimi_cancel_attack",
-        "trigger": "onEnterPlay",
-        "phase": "Bloqueo",
+        "trigger": "onOpponentDeclareAttack",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "descripcion": "En respuesta a un Ataque, juega esta carta en tu Fase de bloqueo para cancelar el ataque oponente."
+        "descripcion": "En respuesta a un Ataque, juega esta carta en tu Fase de bloqueo para cancelar el ataque oponente.",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        }
       }
     ],
     "tier": "muy bajo"
@@ -129868,5 +130005,57 @@
       }
     ],
     "tier": "muy bajo"
+  },
+  {
+    "id": 2221,
+    "nombre": "Daga de Bote",
+    "tipo": "Arma",
+    "coste_oro": 1,
+    "imagen_url": "/img/nuevasCartas/MYL-1596.webp",
+    "habilidad_texto_descriptivo": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado.",
+    "descripcion": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado.",
+    "expansion": "Dominios de Ra",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "id_habilidad": "daga_de_bote_prevent_wielder_leave",
+        "trigger": "activatable",
+        "listensForEvent": "onAllyLeavePlay",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "eventCondition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "triggeringCardIsWielder"
+            },
+            {
+              "type": "isDestinationZone",
+              "zones": [
+                "cementerio",
+                "banish"
+              ]
+            }
+          ]
+        },
+        "cost": {
+          "type": "returnSelfToHandAsCost"
+        },
+        "effect": {
+          "type": "prevent"
+        },
+        "description": "Puedes subir esta Arma a tu Mano para prevenir que el portador sea destruido o desterrado."
+      }
+    ]
   }
 ]

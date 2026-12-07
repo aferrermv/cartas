@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.6.9",
+    "pack_version": "3.7.0",
     "habilidades": []
   },
   {
@@ -11136,24 +11136,51 @@
         "description": "Ares puede atacar cuando entra en juego."
       },
       {
-        "id": "ares_cancel_combat",
+        "id": "ares_cancel_attack",
         "costs": [
           {
             "type": "payGold",
             "count": 2
           }
         ],
-        "phase": "Guerra de Talismanes",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "activatable_with_costs",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
           "type": "isInZone",
           "zone": "field"
         },
-        "description": "En Guerra de Talismanes, una vez por turno, puedes pagar 2 de oro para cancelar el ataque o bloqueo oponente.",
+        "description": "En respuesta a la declaración de ataque oponente, una vez por turno, puedes pagar 2 de oro para cancelar el ataque oponente.",
+        "oncePerTurn": true
+      },
+      {
+        "id": "ares_cancel_block",
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 2
+          }
+        ],
+        "effect": {
+          "type": "cancelAttackOrBlock",
+          "target": "all"
+        },
+        "trigger": "onBlockDeclaration",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
+        },
+        "description": "Cuando tu oponente declare bloqueos, una vez por turno, puedes pagar 2 de oro para cancelar el bloqueo oponente.",
         "oncePerTurn": true
       }
     ]
@@ -21803,6 +21830,9 @@
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onOpponentDeclareAttack",
         "description": "Cancela el ataque oponente.",
         "condition": {
@@ -22648,6 +22678,9 @@
     "salud": null,
     "habilidades": [
       {
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onOpponentDeclareAttack",
         "effect": {
           "then": {
@@ -39015,6 +39048,9 @@
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onOpponentDeclareAttack",
         "descripcion": "Cancela un ataque oponente. Puedes buscar una carta de Arma en tu Mazo Castillo y jugarla sin pagar su coste.",
         "id_habilidad": "hititas_cancel_and_search",
@@ -39455,24 +39491,51 @@
         "description": "Ares puede atacar cuando entra en juego."
       },
       {
-        "id": "ares_cancel_combat",
+        "id": "ares_cancel_attack",
         "costs": [
           {
             "type": "payGold",
             "count": 2
           }
         ],
-        "phase": "Guerra de Talismanes",
         "effect": {
           "type": "cancelAttackOrBlock",
           "target": "all"
         },
-        "trigger": "activatable_with_costs",
+        "trigger": "onOpponentDeclareAttack",
         "condition": {
           "type": "isInZone",
           "zone": "field"
         },
-        "description": "En Guerra de Talismanes, una vez por turno, puedes pagar 2 de oro para cancelar el ataque o bloqueo oponente.",
+        "description": "En respuesta a la declaración de ataque oponente, una vez por turno, puedes pagar 2 de oro para cancelar el ataque oponente.",
+        "oncePerTurn": true
+      },
+      {
+        "id": "ares_cancel_block",
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 2
+          }
+        ],
+        "effect": {
+          "type": "cancelAttackOrBlock",
+          "target": "all"
+        },
+        "trigger": "onBlockDeclaration",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
+        },
+        "description": "Cuando tu oponente declare bloqueos, una vez por turno, puedes pagar 2 de oro para cancelar el bloqueo oponente.",
         "oncePerTurn": true
       }
     ],
@@ -50613,6 +50676,9 @@
     "salud": null,
     "habilidades": [
       {
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onOpponentDeclareAttack",
         "effect": {
           "then": {
@@ -68369,6 +68435,9 @@
         "effect": {
           "type": "reduceAllCombatDamageToZero"
         },
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onDamageAssignment",
         "condition": {
           "type": "isInZone",
@@ -82939,6 +83008,18 @@
         }
       },
       {
+        "play_condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "currentPhase",
+              "phase": "Guerra de Talismanes"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
+        },
         "effect": {
           "then": {
             "effect": {
@@ -82978,7 +83059,10 @@
         "trigger": "onEnterPlay",
         "descripcion": "Cancela el ataque o bloqueo de un Aliado oponente. Luego, puedes robar 1 carta.",
         "id_habilidad": "hechizo_niebla_cancel_combat",
-        "phase": "Guerra de Talismanes"
+        "phase": "Guerra de Talismanes",
+        "condition": {
+          "type": "isPlayerTurn"
+        }
       }
     ],
     "tier": "medio"
@@ -83110,6 +83194,7 @@
             },
             {
               "type": "playerPlayedCardThisTurn",
+              "afterEnteringGraveyard": true,
               "query": {
                 "type": "Aliado"
               }
@@ -100187,6 +100272,9 @@
             "controller": "opponent"
           }
         },
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "trigger": "onDamageAssignment",
         "condition": {
           "type": "isInZone",
@@ -100229,6 +100317,9 @@
         ],
         "effect": {
           "type": "ataqueDeAlientoEffect"
+        },
+        "play_condition": {
+          "type": "isResponseCard"
         },
         "trigger": "onDamageAssignment",
         "condition": {
@@ -100774,6 +100865,9 @@
         "effect": {
           "type": "cancelAttackThenOpponentPlacesOnBottom",
           "prompt": "Elige uno de tus Aliados para ponerlo en la parte inferior de tu Mazo Castillo:"
+        },
+        "play_condition": {
+          "type": "isResponseCard"
         },
         "trigger": "onOpponentDeclareAttack",
         "description": "Cancela el Ataque oponente. Luego, tu oponente elige uno de sus Aliados y lo pone en la parte inferior del Mazo Castillo de su dueño.",
@@ -103589,6 +103683,9 @@
             },
             "controller": "opponent"
           }
+        },
+        "play_condition": {
+          "type": "isResponseCard"
         },
         "trigger": "onDamageAssignment",
         "condition": {
@@ -126998,6 +127095,9 @@
     "salud": null,
     "habilidades": [
       {
+        "play_condition": {
+          "type": "isResponseCard"
+        },
         "id_habilidad": "kawarimi_cancel_attack",
         "trigger": "onOpponentDeclareAttack",
         "effect": {
@@ -137499,6 +137599,2435 @@
         "trigger": "onEnterPlay",
         "optional": true,
         "id_habilidad": "calmet_reveal_top_opponent"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1334,
+    "nombre": "Tridente de los Mares",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl464.webp",
+    "habilidad_texto_descriptivo": "El Tridente de los Mares sólo puede ser portado por Poseidón. Gana 4 a la fuerza. ",
+    "descripcion": "El Tridente de los Mares sólo puede ser portado por Poseidón. Gana 4 a la fuerza. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 4,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "restrictions": {
+          "canEquipWeapon": {
+            "query": {
+              "nameContains": "Poseidon"
+            }
+          }
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1401,
+    "nombre": "Espada Macedonia",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl542.webp",
+    "habilidad_texto_descriptivo": "Su portador gana 1 a la fuerza y es imbloqueable. ",
+    "descripcion": "Su portador gana 1 a la fuerza y es imbloqueable. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 1,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "unblockable"
+        },
+        "trigger": "continuous",
+        "id_habilidad": "espada_macedonia_unblockable"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1471,
+    "nombre": "Sandalias de Hermes",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl618.webp",
+    "habilidad_texto_descriptivo": "El portador de Sandalias de Hermes puede atacar el turno en que entra en juego, y pierde 1 a la fuerza. ",
+    "descripcion": "El portador de Sandalias de Hermes puede atacar el turno en que entra en juego, y pierde 1 a la fuerza. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": -1,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "canAttackOnEnterPlay"
+        },
+        "trigger": "continuous",
+        "id_habilidad": "sandalias_hermes_haste"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1403,
+    "nombre": "Escudo Ateniense",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl544.webp",
+    "habilidad_texto_descriptivo": "Su portador gana 3 a la fuerza cuando bloquea. ",
+    "descripcion": "Su portador gana 3 a la fuerza cuando bloquea. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 3
+          },
+          "type": "grantBuffToWielder",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onDeclareBlock",
+        "id_habilidad": "escudo_ateniense_block"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1404,
+    "nombre": "Espada de Caballeria",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl545.webp",
+    "habilidad_texto_descriptivo": "Su portador gana 1 a la fuerza por cada Aliado oponente en juego. ",
+    "descripcion": "Su portador gana 1 a la fuerza por cada Aliado oponente en juego. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "stat": "fuerza",
+          "type": "gainBuffFromCount",
+          "query": {
+            "type": "Aliado",
+            "zone": [
+              "attack",
+              "defense"
+            ],
+            "controller": "opponent"
+          },
+          "target": "wielder",
+          "multiplier": 1
+        },
+        "trigger": "continuous",
+        "id_habilidad": "espada_caballeria_buff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1472,
+    "nombre": "Pertiga",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl619.webp",
+    "habilidad_texto_descriptivo": "El portador de Pértiga no puede atacar. ",
+    "descripcion": "El portador de Pértiga no puede atacar. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "cannotAttack"
+        },
+        "trigger": "continuous",
+        "id_habilidad": "pertiga_cannot_attack"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1516,
+    "nombre": "Pilum",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl671.webp",
+    "habilidad_texto_descriptivo": "Si el portador de Pilum es declarado atacante o bloqueador, tu oponente debe botar una carta.",
+    "descripcion": "Si el portador de Pilum es declarado atacante o bloqueador, tu oponente debe botar una carta.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "millCards",
+          "count": 1,
+          "target": "opponent"
+        },
+        "trigger": "onDeclareAttack",
+        "id_habilidad": "pilum_attack_mill"
+      },
+      {
+        "effect": {
+          "type": "millCards",
+          "count": 1,
+          "target": "opponent"
+        },
+        "trigger": "onDeclareBlock",
+        "id_habilidad": "pilum_block_mill"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1402,
+    "nombre": "Espada Noble",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl543.webp",
+    "habilidad_texto_descriptivo": "Si su portador es destruido, tu oponente debe botar 3 cartas. ",
+    "descripcion": "Si su portador es destruido, tu oponente debe botar 3 cartas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "millCards",
+          "count": 3,
+          "target": "opponent"
+        },
+        "trigger": "activatable",
+        "id_habilidad": "espada_noble_wielder_destroyed",
+        "eventCondition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "triggeringCardIsWielder"
+            },
+            {
+              "type": "wasMovedTo",
+              "zone": "cementerio"
+            }
+          ]
+        },
+        "listensForEvent": "onAllyLeavePlay"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1467,
+    "nombre": "Lanza Espartana",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl614.webp",
+    "habilidad_texto_descriptivo": "Puedes desterrar Lanza Espartana, para anular un Aliado oponente que esté entrando en juego. ",
+    "descripcion": "Puedes desterrar Lanza Espartana, para anular un Aliado oponente que esté entrando en juego. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "cost": {
+          "type": "banishSelf"
+        },
+        "effect": {
+          "type": "annulTriggeringCard"
+        },
+        "trigger": "onOpponentPlayAlly",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "lanza_espartana_annul_ally",
+        "costPaidBeforeResponse": true
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1468,
+    "nombre": "Yelmo Arcadio",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl615.webp",
+    "habilidad_texto_descriptivo": "Puedes desterrar a Yelmo Arcadio para anular un Tótem oponente que esté entrando en juego. ",
+    "descripcion": "Puedes desterrar a Yelmo Arcadio para anular un Tótem oponente que esté entrando en juego. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "cost": {
+          "type": "banishSelf"
+        },
+        "effect": {
+          "type": "annulTriggeringCard"
+        },
+        "trigger": "onOpponentPlayTotem",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "yelmo_arcadio_annul_totem",
+        "costPaidBeforeResponse": true
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1515,
+    "nombre": "Ariete",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl670.webp",
+    "habilidad_texto_descriptivo": "Juega a Ariete en tu Línea de Apoyo. En la Fase de Vigilia, sólo una vez por turno, puedes pagar 2 de Oro para que un Aliado gane 2 a la fuerza hasta el final del turno.",
+    "descripcion": "Juega a Ariete en tu Línea de Apoyo. En la Fase de Vigilia, sólo una vez por turno, puedes pagar 2 de Oro para que un Aliado gane 2 a la fuerza hasta el final del turno.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "id_habilidad": "ariete_totem_line",
+        "special_properties": [
+          "canPlayToTotemLine"
+        ]
+      },
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 2
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 2
+          },
+          "type": "grantBuffToTarget",
+          "prompt": "Elige un Aliado para que gane 2 a la Fuerza hasta la Fase Final.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "any"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "oncePerTurn": true,
+        "id_habilidad": "ariete_buff_ally"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1546,
+    "nombre": "Arco de Apolo",
+    "tipo": "Arma",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl710.webp",
+    "habilidad_texto_descriptivo": "El portador de Arco de Apolo gana 2 a la fuerza y es indesterrable. Una vez por turno, puedes pagar 1 Oro para buscar una carta en el Mazo Castillo oponente y desterrarla.",
+    "descripcion": "El portador de Arco de Apolo gana 2 a la fuerza y es indesterrable. Una vez por turno, puedes pagar 1 Oro para buscar una carta en el Mazo Castillo oponente y desterrarla.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 2,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "cannotBeBanished"
+        },
+        "trigger": "continuous",
+        "id_habilidad": "arco_apolo_indesterrable"
+      },
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 1
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndChooseToBanish",
+          "count": 1,
+          "prompt": "Busca una carta en el Mazo Castillo oponente y destiérrala.",
+          "searchQuery": {
+            "type": "*",
+            "zone": "mazoCastillo",
+            "controller": "opponent"
+          }
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "oncePerTurn": true,
+        "id_habilidad": "arco_apolo_banish_deck"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1583,
+    "nombre": "Armas Legadas",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl774.webp",
+    "habilidad_texto_descriptivo": "El portador de Armas Legadas gana 1 a la fuerza. Puedes desterrar el portador de esta arma para Anular un Aliado oponente de coste 2 o menos.",
+    "descripcion": "El portador de Armas Legadas gana 1 a la fuerza. Puedes desterrar el portador de esta arma para Anular un Aliado oponente de coste 2 o menos.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 1,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "cost": {
+          "type": "banishWielder"
+        },
+        "effect": {
+          "type": "annulTriggeringCard"
+        },
+        "trigger": "onOpponentPlayAlly",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "triggeringCardCondition",
+              "query": {
+                "coste_oro": {
+                  "value": 2,
+                  "operator": "<="
+                }
+              }
+            }
+          ]
+        },
+        "id_habilidad": "armas_legadas_annul_ally",
+        "costPaidBeforeResponse": true
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1341,
+    "nombre": "Campos Elisios",
+    "tipo": "Totem",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/myl473.webp",
+    "habilidad_texto_descriptivo": "En tu Fase de Vigilia, mientras Campos Elisios esté en juego,puedes pagar 5 de oro para buscar un Aliado en tu Cementerio y ponerlo en tu Línea de Defensa sin pagar su coste. ",
+    "descripcion": "En tu Fase de Vigilia, mientras Campos Elisios esté en juego,puedes pagar 5 de oro para buscar un Aliado en tu Cementerio y ponerlo en tu Línea de Defensa sin pagar su coste. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 5
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndPlayToDefense",
+          "prompt": "Busca un Aliado en tu Cementerio y ponlo en tu Línea de Defensa sin pagar su coste.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "campos_elisios_reanimate"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1408,
+    "nombre": "Casa de Hestia",
+    "tipo": "Totem",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/myl549.webp",
+    "habilidad_texto_descriptivo": "Mientras Casa de Hestia esté en juego, tus oros no pueden ser destruidos. ",
+    "descripcion": "Mientras Casa de Hestia esté en juego, tus oros no pueden ser destruidos. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeyword",
+          "target": {
+            "query": {
+              "type": "Oro"
+            },
+            "controller": "self"
+          },
+          "keyword": "indestructible"
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "casa_hestia_oro_indestructible"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1409,
+    "nombre": "Partenon",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl550.webp",
+    "habilidad_texto_descriptivo": "Mientras Partenón esté en juego, tus armas no podrán ser destruidas. ",
+    "descripcion": "Mientras Partenón esté en juego, tus armas no podrán ser destruidas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeyword",
+          "target": {
+            "query": {
+              "type": "Arma"
+            },
+            "controller": "self"
+          },
+          "keyword": "indestructible"
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "partenon_arma_indestructible"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1410,
+    "nombre": "Templo de la Cazadora",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl552.webp",
+    "habilidad_texto_descriptivo": "Mientras Templo de la Cazadora esté en juego, todos tus Aliados ganan 1 a la fuerza. ",
+    "descripcion": "Mientras Templo de la Cazadora esté en juego, todos tus Aliados ganan 1 a la fuerza. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "statBuff",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 1
+            }
+          ],
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_cazadora_buff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1474,
+    "nombre": "Templo de Gaia",
+    "tipo": "Totem",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/myl622.webp",
+    "habilidad_texto_descriptivo": "Mientras Templo de Gaia esté en juego, todos tus Aliados de raza Héroe no pueden ser afectados por Talismánes. ",
+    "descripcion": "Mientras Templo de Gaia esté en juego, todos tus Aliados de raza Héroe no pueden ser afectados por Talismánes. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeyword",
+          "target": {
+            "query": {
+              "raza": "Heroe",
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "keyword": "talismanImmunity"
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_gaia_talisman_immunity"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1475,
+    "nombre": "Altar de Cronos",
+    "tipo": "Totem",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/myl623.webp",
+    "habilidad_texto_descriptivo": "Mientras Altar de Cronos esté en juego, en tu Fase de Vigilia puedes pagar 2 de oro para subir a la mano un Aliado de raza Olímpico. ",
+    "descripcion": "Mientras Altar de Cronos esté en juego, en tu Fase de Vigilia puedes pagar 2 de oro para subir a la mano un Aliado de raza Olímpico. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 2
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "targetAndReturnToHand",
+          "prompt": "Elige un Aliado de raza Olímpico para subir a la Mano de su dueño.",
+          "target": {
+            "query": {
+              "raza": "Olimpico",
+              "type": "Aliado"
+            },
+            "controller": "any"
+          }
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "altar_cronos_bounce"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1477,
+    "nombre": "Templo Perdido",
+    "tipo": "Totem",
+    "coste_oro": 6,
+    "imagen_url": "/img/store/cartas/myl625.webp",
+    "habilidad_texto_descriptivo": "Mientras Templo Perdido esté en juego, los jugadores no pueden declarar ataque. ",
+    "descripcion": "Mientras Templo Perdido esté en juego, los jugadores no pueden declarar ataque. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "applyPlayerRestriction",
+          "target": "allPlayers",
+          "restriction": {
+            "type": "cannotDeclareAttack"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_perdido_no_attack"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1479,
+    "nombre": "Santuario Familiar",
+    "tipo": "Totem",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl627.webp",
+    "habilidad_texto_descriptivo": "En tu Fase de Vigilia, puedes destruir Santuario Familiar para buscar un Aliado en tu Cementerio y ponerlo en tu mano. ",
+    "descripcion": "En tu Fase de Vigilia, puedes destruir Santuario Familiar para buscar un Aliado en tu Cementerio y ponerlo en tu mano. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "cost": {
+          "type": "destroySelf"
+        },
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndPutInHand",
+          "prompt": "Busca un Aliado en tu Cementerio y ponlo en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "activatable",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "santuario_familiar_tutor"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1407,
+    "nombre": "Templo de Apolo",
+    "tipo": "Totem",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl548.webp",
+    "habilidad_texto_descriptivo": "En respuesta a que uno de tus Aliados de raza Olímpico sea destruido, puedes pagar 3 de oro para salvarlo. ",
+    "descripcion": "En respuesta a que uno de tus Aliados de raza Olímpico sea destruido, puedes pagar 3 de oro para salvarlo. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 3
+          }
+        ],
+        "effect": {
+          "type": "prevent"
+        },
+        "trigger": "activatable",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_apolo_protection",
+        "eventCondition": {
+          "type": "triggeringCardCondition",
+          "query": {
+            "raza": "Olimpico",
+            "type": "Aliado",
+            "destinationZone": [
+              "cementerio"
+            ]
+          }
+        },
+        "listensForEvent": "onAllyLeavePlay",
+        "triggeringPlayer": "self"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1411,
+    "nombre": "Templo de la Gran Hera",
+    "tipo": "Totem",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl553.webp",
+    "habilidad_texto_descriptivo": "Mientras Templo de la Gran Hera esté en juego, no se pueden bajar armas. Todas las armas en juego pierden su habilidad. ",
+    "descripcion": "Mientras Templo de la Gran Hera esté en juego, no se pueden bajar armas. Todas las armas en juego pierden su habilidad. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "applyPlayerRestriction",
+          "target": "allPlayers",
+          "restriction": {
+            "type": "cannotPlayCardType",
+            "cardType": "Arma"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_hera_weapon_lock"
+      },
+      {
+        "effect": {
+          "type": "annulAllMatching",
+          "target": {
+            "query": {
+              "type": "Arma"
+            },
+            "controller": "any"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_hera_annul_weapons"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1478,
+    "nombre": "Santuario de Poseidon",
+    "tipo": "Totem",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/myl626.webp",
+    "habilidad_texto_descriptivo": "Mientras Santuario de Poseidón esté en juego, los jugadores no pueden declarar bloqueo. ",
+    "descripcion": "Mientras Santuario de Poseidón esté en juego, los jugadores no pueden declarar bloqueo. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "applyPlayerRestriction",
+          "target": "allPlayers",
+          "restriction": {
+            "type": "cannotDeclareBlock"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "santuario_poseidon_no_block"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1498,
+    "nombre": "Templo de Jupiter",
+    "tipo": "Totem",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl652.webp",
+    "habilidad_texto_descriptivo": "Mientras tengas Templo de Júpiter en juego, tus Aliados declarados atacantes son indestructibles.",
+    "descripcion": "Mientras tengas Templo de Júpiter en juego, tus Aliados declarados atacantes son indestructibles.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeyword",
+          "target": {
+            "zone": "attack",
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "keyword": "indestructible"
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "templo_jupiter_attack_indestructible"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1533,
+    "nombre": "Catacumbas",
+    "tipo": "Totem",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl692.webp",
+    "habilidad_texto_descriptivo": "Mientras Catacumbas esté en juego, los Aliados oponentes Imbloqueables, Indesterrables y/o Indestructibles pierden 2 a la fuerza.",
+    "descripcion": "Mientras Catacumbas esté en juego, los Aliados oponentes Imbloqueables, Indesterrables y/o Indestructibles pierden 2 a la fuerza.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "statBuff",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": -2
+            }
+          ],
+          "target": {
+            "query": {
+              "or": [
+                {
+                  "keyword": "unblockable"
+                },
+                {
+                  "keyword": "cannotBeBanished"
+                },
+                {
+                  "keyword": "indestructible"
+                }
+              ],
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "id_habilidad": "catacumbas_debuff_keywords"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1319,
+    "nombre": "Rayos",
+    "tipo": "Talisman",
+    "coste_oro": 6,
+    "imagen_url": "/img/store/cartas/myl447.webp",
+    "habilidad_texto_descriptivo": "Destruye todas las cartas en juego. ",
+    "descripcion": "Destruye todas las cartas en juego. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "executeMassRemoval",
+          "target": {
+            "query": {
+              "type": "*"
+            },
+            "controller": "any"
+          },
+          "destination": "cementerio",
+          "includeGolds": true
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "rayos_destroy_all"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1326,
+    "nombre": "La Ira de Tifon",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl455.webp",
+    "habilidad_texto_descriptivo": "Ambos jugadores se descartan de toda su mano, y luego roban 4 cartas. ",
+    "descripcion": "Ambos jugadores se descartan de toda su mano, y luego roban 4 cartas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "massDiscardHandThenDraw",
+          "drawCount": 4
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "ira_tifon_discard_draw"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1329,
+    "nombre": "Alas de Icaro",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl458.webp",
+    "habilidad_texto_descriptivo": "Tu oponente bota 2 cartas de su Mazo Castillo. Luego, baraja un Aliado oponente en juego y roba 1 carta de tu Mazo Castillo.",
+    "descripcion": "Tu oponente bota 2 cartas de su Mazo Castillo. Luego, baraja un Aliado oponente en juego y roba 1 carta de tu Mazo Castillo.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "then": {
+                "effect": {
+                  "type": "drawCards",
+                  "count": 1
+                }
+              },
+              "type": "targetAndShuffle",
+              "count": 1,
+              "prompt": "Elige un Aliado oponente en juego para barajar en el Mazo Castillo de su dueño.",
+              "target": {
+                "query": {
+                  "type": "Aliado"
+                },
+                "controller": "opponent"
+              },
+              "requiresChoice": true
+            }
+          },
+          "type": "millCards",
+          "count": 2,
+          "target": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "alas_icaro_mill_shuffle_draw"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1383,
+    "nombre": "Pasion de Zeus",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl522.webp",
+    "habilidad_texto_descriptivo": "Baraja 2 cartas de tu Cementerio en tu Mazo Castillo. Si tienes en juego a El Gran Zeus, puedes barajar 4 cartas. ",
+    "descripcion": "Baraja 2 cartas de tu Cementerio en tu Mazo Castillo. Si tienes en juego a El Gran Zeus, puedes barajar 4 cartas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "Pasión de Zeus:",
+          "options": [
+            {
+              "id": "pasion_zeus_2",
+              "action": {
+                "type": "searchAndShuffleIntoDeck",
+                "zone": "cementerio",
+                "count": 2,
+                "query": {
+                  "type": "*"
+                },
+                "prompt": "Elige 2 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+                "minCount": 2
+              },
+              "description": "Barajar 2 cartas de tu Cementerio en tu Mazo Castillo."
+            },
+            {
+              "id": "pasion_zeus_4",
+              "action": {
+                "type": "searchAndShuffleIntoDeck",
+                "zone": "cementerio",
+                "count": 4,
+                "query": {
+                  "type": "*"
+                },
+                "prompt": "Elige hasta 4 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+                "minCount": 0,
+                "canCancel": true
+              },
+              "condition": {
+                "type": "playerControls",
+                "query": {
+                  "nameContains": "Zeus"
+                },
+                "amount": 1,
+                "comparison": "greaterOrEqual"
+              },
+              "description": "Si tienes en juego a El Gran Zeus, barajar hasta 4 cartas."
+            }
+          ]
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "pasion_zeus_shuffle"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1386,
+    "nombre": "Iris",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl526.webp",
+    "habilidad_texto_descriptivo": "Si tienes en juego un Aliado de raza Olímpico, puedes robar 2 cartas. ",
+    "descripcion": "Si tienes en juego un Aliado de raza Olímpico, puedes robar 2 cartas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "drawCards",
+          "count": 2,
+          "optional": true
+        },
+        "trigger": "onEnterPlay",
+        "optional": true,
+        "condition": {
+          "type": "playerControls",
+          "query": {
+            "raza": "Olimpico",
+            "type": "Aliado"
+          },
+          "amount": 1,
+          "comparison": "greaterOrEqual"
+        },
+        "id_habilidad": "iris_draw"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1388,
+    "nombre": "Refugiados",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl528.webp",
+    "habilidad_texto_descriptivo": "En respuesta a finalizar tu turno, puedes agrupar un Aliado.",
+    "descripcion": "En respuesta a finalizar tu turno, puedes agrupar un Aliado.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseAndRegroup",
+          "prompt": "Elige un Aliado que controles para agrupar.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "refugiados_regroup",
+        "play_condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "currentPhase",
+              "phase": "Final"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1393,
+    "nombre": "Fuego Griego",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl534.webp",
+    "habilidad_texto_descriptivo": "Destruye un Tótem oponente. ",
+    "descripcion": "Destruye un Tótem oponente. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "destroyTarget",
+          "prompt": "Elige un Tótem oponente para destruir.",
+          "target": {
+            "query": {
+              "type": "Totem"
+            },
+            "controller": "opponent"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "fuego_griego_destroy_totem"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1397,
+    "nombre": "Locura de Heracles",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/myl538.webp",
+    "habilidad_texto_descriptivo": "Un Aliado que controles gana 2 a la fuerza permanentemente.",
+    "descripcion": "Un Aliado que controles gana 2 a la fuerza permanentemente.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 2
+          },
+          "type": "grantBuffToTarget",
+          "prompt": "Elige un Aliado que controles para que gane 2 a la Fuerza permanentemente.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "locura_heracles_buff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1399,
+    "nombre": "Llamar al Fuego",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl540.webp",
+    "habilidad_texto_descriptivo": "Busca un Talismán en tu Cementerio y ponlo en tu mano. ",
+    "descripcion": "Busca un Talismán en tu Cementerio y ponlo en tu mano. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPutInHand",
+          "prompt": "Busca un Talismán en tu Cementerio y ponlo en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Talisman",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "llamar_al_fuego_tutor"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1453,
+    "nombre": "Hipalectrycon",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl599.webp",
+    "habilidad_texto_descriptivo": "Hasta el final del turno, un Aliado de raza Titán no puede ser afectado por Talismánes oponentes. ",
+    "descripcion": "Hasta el final del turno, un Aliado de raza Titán no puede ser afectado por Talismánes oponentes. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToTarget",
+          "prompt": "Elige un Aliado de raza Titán para que no pueda ser afectado por Talismanes oponentes hasta la Fase Final.",
+          "target": {
+            "query": {
+              "raza": "Titan",
+              "type": "Aliado"
+            },
+            "controller": "any"
+          },
+          "keyword": "talismanImmunity",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "hipalectrycon_immunity"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1454,
+    "nombre": "Los Gorilai",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl600.webp",
+    "habilidad_texto_descriptivo": "Un Aliado que porte arma es imbloqueable durante este turno. ",
+    "descripcion": "Un Aliado que porte arma es imbloqueable durante este turno. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToTarget",
+          "prompt": "Elige un Aliado que porte Arma para que sea Imbloqueable este turno.",
+          "target": {
+            "query": {
+              "type": "Aliado",
+              "hasWeaponEquipped": true
+            },
+            "controller": "any"
+          },
+          "keyword": "unblockable",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "los_gorilai_unblockable"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1455,
+    "nombre": "Casta de Gigantes",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl601.webp",
+    "habilidad_texto_descriptivo": "Hasta el final del turno, todos tus Aliados de raza Titán ganan 1 a la fuerza. ",
+    "descripcion": "Hasta el final del turno, todos tus Aliados de raza Titán ganan 1 a la fuerza. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "applyBuffToAllMatching",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 1
+            }
+          ],
+          "target": {
+            "query": {
+              "raza": "Titan",
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "casta_gigantes_buff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1458,
+    "nombre": "Anakelades",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl604.webp",
+    "habilidad_texto_descriptivo": "En Guerra de Talismánes, uno de tus Aliados gana 2 a la fuerza hasta el final del turno. ",
+    "descripcion": "En Guerra de Talismánes, uno de tus Aliados gana 2 a la fuerza hasta el final del turno. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 2
+          },
+          "type": "grantBuffToTarget",
+          "prompt": "Elige un Aliado que controles para que gane 2 a la Fuerza hasta la Fase Final.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "anakelades_buff",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Guerra de Talismanes"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1460,
+    "nombre": "Mercaderes Fenicios",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl606.webp",
+    "habilidad_texto_descriptivo": "Ambos jugadores destruyen un Aliado en juego. ",
+    "descripcion": "Ambos jugadores destruyen un Aliado en juego. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "forceOpponentToDestroyAlly",
+              "prompt": "Debes destruir un Aliado que controles.",
+              "target": {
+                "query": {
+                  "type": "Aliado"
+                }
+              }
+            }
+          },
+          "type": "destroyTarget",
+          "prompt": "Elige un Aliado que controles para destruir.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "mercaderes_fenicios_destroy"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1463,
+    "nombre": "Bestia del Caos",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl609.webp",
+    "habilidad_texto_descriptivo": "Hasta el final del turno, un Aliado oponente pierde su habilidad y tiene fuerza 0. ",
+    "descripcion": "Hasta el final del turno, un Aliado oponente pierde su habilidad y tiene fuerza 0. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "buff": {
+                "set_strength": 0
+              },
+              "type": "grantBuffToTarget",
+              "target": {
+                "fromContext": "annulledCard"
+              },
+              "duration": "endOfTurn"
+            }
+          },
+          "type": "annulCardAbility",
+          "prompt": "Elige un Aliado oponente para que pierda su habilidad y tenga Fuerza 0 hasta la Fase Final.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "bestia_caos_annul_zero"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1464,
+    "nombre": "Gente Insecto",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl611.webp",
+    "habilidad_texto_descriptivo": "En tu Fase de Vigilia, juega Gente Insecto para destruir uno de tus Aliados en juego de fuerza 3 o superior y luego robar dos cartas. ",
+    "descripcion": "En tu Fase de Vigilia, juega Gente Insecto para destruir uno de tus Aliados en juego de fuerza 3 o superior y luego robar dos cartas. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 2
+            }
+          },
+          "type": "destroyTarget",
+          "prompt": "Elige un Aliado que controles de Fuerza 3 o superior para destruir.",
+          "target": {
+            "query": {
+              "type": "Aliado",
+              "fuerza": {
+                "value": 3,
+                "operator": ">="
+              }
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "gente_insecto_destroy_draw",
+        "play_condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "currentPhase",
+              "phase": "Principal"
+            },
+            {
+              "type": "isPlayerTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1500,
+    "nombre": "Ambrosia",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl654.webp",
+    "habilidad_texto_descriptivo": "Toma un Tótem de la Línea de Apoyo oponente y ponlo en tu Línea de Apoyo. Se considera uno de tus Tótem mientras permanezca en juego.",
+    "descripcion": "Toma un Tótem de la Línea de Apoyo oponente y ponlo en tu Línea de Apoyo. Se considera uno de tus Tótem mientras permanezca en juego.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "gainControlOfAlly",
+          "prompt": "Elige un Tótem oponente para ganar su control permanentemente.",
+          "target": {
+            "zone": "totem",
+            "query": {
+              "type": "Totem"
+            },
+            "controller": "opponent"
+          },
+          "duration": "permanent",
+          "destinationZone": "totem"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "ambrosia_steal_totem"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1520,
+    "nombre": "Animales del Circo",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/myl677.webp",
+    "habilidad_texto_descriptivo": "Busca un Aliado en tu Mazo Castillo y ponlo en tu mano.",
+    "descripcion": "Busca un Aliado en tu Mazo Castillo y ponlo en tu mano.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPutInHand",
+          "prompt": "Busca un Aliado en tu Mazo Castillo y ponlo en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "animales_circo_tutor"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1537,
+    "nombre": "Tribus Germanas",
+    "tipo": "Talisman",
+    "coste_oro": 6,
+    "imagen_url": "/img/store/cartas/myl696.webp",
+    "habilidad_texto_descriptivo": "Los Aliados que controles ganan 2 a la fuerza hasta el final del turno.",
+    "descripcion": "Los Aliados que controles ganan 2 a la fuerza hasta el final del turno.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "applyBuffToAllMatching",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 2
+            }
+          ],
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "tribus_germanas_buff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1547,
+    "nombre": "Augurio",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/myl711.webp",
+    "habilidad_texto_descriptivo": "Roba 2 cartas de tu Mazo Castillo. Luego, tu oponente puede robar 1 carta, si lo hace, roba 1 carta adicional.",
+    "descripcion": "Roba 2 cartas de tu Mazo Castillo. Luego, tu oponente puede robar 1 carta, si lo hace, roba 1 carta adicional.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "offerOpponentDrawThenSelfDraw",
+              "selfCount": 1,
+              "opponentCount": 1
+            }
+          },
+          "type": "drawCards",
+          "count": 2
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "augurio_draw"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1580,
+    "nombre": "Duelo Injusto",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/myl770.webp",
+    "habilidad_texto_descriptivo": "Elige un Aliado para que gane 1 a la fuerza hasta la Fase Final. Luego, otro Aliado en juego pierde 1 a la fuerza hasta la Fase Final.",
+    "descripcion": "Elige un Aliado para que gane 1 a la fuerza hasta la Fase Final. Luego, otro Aliado en juego pierde 1 a la fuerza hasta la Fase Final.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 1
+          },
+          "then": {
+            "effect": {
+              "buff": {
+                "stat": "fuerza",
+                "value": -1
+              },
+              "type": "grantBuffToTarget",
+              "prompt": "Elige otro Aliado en juego para que pierda 1 a la Fuerza hasta la Fase Final.",
+              "target": {
+                "query": {
+                  "type": "Aliado"
+                },
+                "controller": "any"
+              },
+              "duration": "endOfTurn"
+            }
+          },
+          "type": "grantBuffToTarget",
+          "prompt": "Elige un Aliado para que gane 1 a la Fuerza hasta la Fase Final.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "any"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "duelo_injusto_buff_debuff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1590,
+    "nombre": "Bosque de Muerte",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/myl782.webp",
+    "habilidad_texto_descriptivo": "Cada jugador bota 2 cartas de tu Mazo Castillo. Si Bosque de Muerte está en tu Cementerio, puedes pagar 1 Oro para barajarlo en tu Mazo Castillo.",
+    "descripcion": "Cada jugador bota 2 cartas de tu Mazo Castillo. Si Bosque de Muerte está en tu Cementerio, puedes pagar 1 Oro para barajarlo en tu Mazo Castillo.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "millCards",
+              "count": 2,
+              "target": "opponent"
+            }
+          },
+          "type": "millCards",
+          "count": 2,
+          "target": "self"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "bosque_muerte_mill"
+      },
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 1
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "shuffleSelf"
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "cementerio"
+        },
+        "id_habilidad": "bosque_muerte_shuffle"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1466,
+    "nombre": "Satiros Libres",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/myl613.webp",
+    "habilidad_texto_descriptivo": "Cancela la habilidad de un Arma. Luego, roba 1 carta.",
+    "descripcion": "Cancela la habilidad de un Arma. Luego, roba 1 carta.",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1
+            }
+          },
+          "type": "annulTriggeringAbility"
+        },
+        "trigger": "onOpponentPlayWeapon",
+        "id_habilidad": "satiros_libres_cancel_play_weapon",
+        "play_condition": {
+          "type": "isResponseCard"
+        }
+      },
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1
+            }
+          },
+          "type": "annulTriggeringAbility"
+        },
+        "trigger": "onOpponentActivateAbility",
+        "condition": {
+          "type": "triggeringCardCondition",
+          "query": {
+            "type": "Arma"
+          }
+        },
+        "id_habilidad": "satiros_libres_cancel_activate_weapon",
+        "play_condition": {
+          "type": "isResponseCard"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1318,
+    "nombre": "Maldicion de Hera",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl446.webp",
+    "habilidad_texto_descriptivo": "Hasta el final del turno, puedes modificar la fuerza de un Aliado oponente entre 0 y 10. ",
+    "descripcion": "Hasta el final del turno, puedes modificar la fuerza de un Aliado oponente entre 0 y 10. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "Elige el valor de Fuerza (0 a 10) para el Aliado oponente hasta la Fase Final:",
+          "options": [
+            {
+              "id": "maldicion_hera_0",
+              "action": {
+                "buff": {
+                  "set_strength": 0
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 0 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "0"
+            },
+            {
+              "id": "maldicion_hera_1",
+              "action": {
+                "buff": {
+                  "set_strength": 1
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 1 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "1"
+            },
+            {
+              "id": "maldicion_hera_2",
+              "action": {
+                "buff": {
+                  "set_strength": 2
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 2 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "2"
+            },
+            {
+              "id": "maldicion_hera_3",
+              "action": {
+                "buff": {
+                  "set_strength": 3
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 3 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "3"
+            },
+            {
+              "id": "maldicion_hera_4",
+              "action": {
+                "buff": {
+                  "set_strength": 4
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 4 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "4"
+            },
+            {
+              "id": "maldicion_hera_5",
+              "action": {
+                "buff": {
+                  "set_strength": 5
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 5 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "5"
+            },
+            {
+              "id": "maldicion_hera_6",
+              "action": {
+                "buff": {
+                  "set_strength": 6
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 6 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "6"
+            },
+            {
+              "id": "maldicion_hera_7",
+              "action": {
+                "buff": {
+                  "set_strength": 7
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 7 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "7"
+            },
+            {
+              "id": "maldicion_hera_8",
+              "action": {
+                "buff": {
+                  "set_strength": 8
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 8 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "8"
+            },
+            {
+              "id": "maldicion_hera_9",
+              "action": {
+                "buff": {
+                  "set_strength": 9
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 9 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "9"
+            },
+            {
+              "id": "maldicion_hera_10",
+              "action": {
+                "buff": {
+                  "set_strength": 10
+                },
+                "type": "grantBuffToTarget",
+                "prompt": "Elige un Aliado oponente para fijar su Fuerza en 10 hasta la Fase Final.",
+                "target": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "duration": "endOfTurn"
+              },
+              "description": "10"
+            }
+          ]
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "maldicion_hera_set_strength"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1323,
+    "nombre": "Invocar Luz",
+    "tipo": "Talisman",
+    "coste_oro": 0,
+    "imagen_url": "/img/store/cartas/myl452.webp",
+    "habilidad_texto_descriptivo": "En Guerra de Talismánes, genera 2 oros para ambos jugadores hasta el final del turno. Carta única. ",
+    "descripcion": "En Guerra de Talismánes, genera 2 oros para ambos jugadores hasta el final del turno. Carta única. ",
+    "expansion": "Helenica",
+    "rareza": "true",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "generateTemporaryGold",
+          "count": 2,
+          "target": "allPlayers"
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "invocar_luz_gold",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Guerra de Talismanes"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 1333,
+    "nombre": "Misterio de la Esfinge",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/myl463.webp",
+    "habilidad_texto_descriptivo": "Nombra una carta. Si tu oponente la tiene en su mano, debe botar 6 cartas de su Mazo Castillo. Y si no la tiene, debes botar 6 cartas de tu Mazo Castillo. ",
+    "descripcion": "Nombra una carta. Si tu oponente la tiene en su mano, debe botar 6 cartas de su Mazo Castillo. Y si no la tiene, debes botar 6 cartas de tu Mazo Castillo. ",
+    "expansion": "Helenica",
+    "rareza": "false",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "nameAndCheckHandThenMill",
+          "count": 6,
+          "prompt": "Nombra una carta. Si tu oponente la tiene en su Mano, bota 6; si no, botas 6."
+        },
+        "trigger": "onEnterPlay",
+        "id_habilidad": "misterio_esfinge_name_mill"
       }
     ],
     "tier": "muy bajo"

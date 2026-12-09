@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.7.1",
+    "pack_version": "3.7.2",
     "habilidades": []
   },
   {
@@ -143439,6 +143439,3042 @@
         "trigger": "onDeclareBlock",
         "description": "Cuando Lamia es declarado bloqueador, el Aliado oponente atacante pierde 1 a la fuerza.",
         "id_habilidad": "lamia_debuff_atacante"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3190,
+    "nombre": "Tecpatl",
+    "tipo": "Arma",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/tecpatl2.webp",
+    "habilidad_texto_descriptivo": "El portador gana 1 a la fuerza y es Imbloqueable. Cuando entra en juego, gana el control de un Aliado oponente hasta que esta Arma salga del juego.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 0,
+    "durabilidad": 0,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 1
+          },
+          "type": "grantBuffToWielder"
+        },
+        "trigger": "continuous",
+        "description": "El portador gana 1 a la fuerza.",
+        "id_habilidad": "tecpatl_buff"
+      },
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "unblockable"
+        },
+        "trigger": "continuous",
+        "description": "El portador es Imbloqueable.",
+        "id_habilidad": "tecpatl_unblockable"
+      },
+      {
+        "effect": {
+          "type": "gainControlOfAlly",
+          "prompt": "Elige un Aliado oponente para ganar su control mientras esta Arma permanezca en juego.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          },
+          "duration": "whileInPlay"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Cuando entra en juego, gana el control de un Aliado oponente hasta que esta Arma salga del juego.",
+        "id_habilidad": "tecpatl_robar_aliado"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3900,
+    "nombre": "Lanza Astral",
+    "tipo": "Arma",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/lanzaastral.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes tener una Lanza Astral en juego. Si el portador es el único Aliado declarado atacante gana 4 a la Fuerza hasta la Fase Final. Si el portador atacó este turno, al comienzo de la Fase Final, destierra este Aliado.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 0,
+    "durabilidad": 0,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "description": "Sólo puedes tener una Lanza Astral en juego.",
+        "id_habilidad": "lanza_astral_unica",
+        "play_limitation": {
+          "type": "unique",
+          "scope": [
+            "attack",
+            "defense",
+            "support"
+          ]
+        }
+      },
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 4
+          },
+          "type": "grantBuffToWielder",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onDeclareAttack",
+        "condition": {
+          "type": "isOnlyAttacker"
+        },
+        "description": "Si el portador es el único Aliado declarado atacante gana 4 a la Fuerza hasta la Fase Final.",
+        "id_habilidad": "lanza_astral_buff_solitario"
+      },
+      {
+        "effect": {
+          "type": "addMarkerToWielder",
+          "marker": "attacked_this_turn",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onDeclareAttack",
+        "isHidden": true,
+        "id_habilidad": "lanza_astral_marcar_ataque"
+      },
+      {
+        "phase": "Final",
+        "effect": {
+          "type": "banishWielder"
+        },
+        "trigger": "onPhaseStart",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "currentPhase",
+              "phase": "Final"
+            },
+            {
+              "type": "wielderHasMarker",
+              "marker": "attacked_this_turn"
+            }
+          ]
+        },
+        "description": "Si el portador atacó este turno, al comienzo de la Fase Final, destierra este Aliado.",
+        "id_habilidad": "lanza_astral_desterrar_final",
+        "resolvesInstantly": true
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4086,
+    "nombre": "Tlahuitolli",
+    "tipo": "Arma",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/tlahuitolli.webp",
+    "habilidad_texto_descriptivo": "El portador gana 2 a la Fuerza y puede bloquear Aliados Imbloqueables. Si el portador es declarado bloqueador, no puede salir del juego, hasta la Fase Final.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Vasallo",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": 0,
+    "durabilidad": 0,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "buff": {
+            "stat": "fuerza",
+            "value": 2
+          },
+          "type": "grantBuffToWielder"
+        },
+        "trigger": "continuous",
+        "description": "El portador gana 2 a la Fuerza.",
+        "id_habilidad": "tlahuitolli_buff"
+      },
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "canBlockUnblockable"
+        },
+        "trigger": "continuous",
+        "description": "El portador puede bloquear Aliados Imbloqueables.",
+        "id_habilidad": "tlahuitolli_block_unblockable"
+      },
+      {
+        "effect": {
+          "type": "grantKeywordToWielder",
+          "keyword": "cannotLeavePlay",
+          "duration": "startOfFinalPhase"
+        },
+        "trigger": "onDeclareBlock",
+        "description": "Si el portador es declarado bloqueador, no puede salir del juego, hasta la Fase Final.",
+        "id_habilidad": "tlahuitolli_indestructible_salida"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3069,
+    "nombre": "Templo del Trueno",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/templodeltrueno.webp",
+    "habilidad_texto_descriptivo": "Si controlas 3 o menos Tótem, los Aliados que controles ganan 1 a la Fuerza. Si controlas 4 o más Tótem, los Aliados que controles ganan 2 a la Fuerza.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "statBuff",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 1
+            }
+          ],
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "playerControls",
+              "query": {
+                "type": "Totem"
+              },
+              "amount": 3,
+              "comparison": "lessOrEqual",
+              "controller": "self"
+            }
+          ]
+        },
+        "description": "Si controlas 3 o menos Tótem, los Aliados que controles ganan 1 a la Fuerza.",
+        "id_habilidad": "templo_trueno_buff_1"
+      },
+      {
+        "effect": {
+          "type": "statBuff",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 2
+            }
+          ],
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "isInZone",
+              "zone": "field"
+            },
+            {
+              "type": "playerControls",
+              "query": {
+                "type": "Totem"
+              },
+              "amount": 4,
+              "comparison": "greaterOrEqual",
+              "controller": "self"
+            }
+          ]
+        },
+        "description": "Si controlas 4 o más Tótem, los Aliados que controles ganan 2 a la Fuerza.",
+        "id_habilidad": "templo_trueno_buff_2"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3782,
+    "nombre": "Nuke Napu",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/nukenapu.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes tener un Ñuke Napu en juego. En tu Fase de Vigilia, una vez por turno, puedes pagar 1 Oro para barajar una carta de tu Cementerio en tu Mazo Castillo. Luego, roba I carta.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Promocional",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "description": "Sólo puedes tener un Ñuke Napu en juego.",
+        "id_habilidad": "nuke_napu_unica",
+        "play_limitation": {
+          "type": "unique",
+          "scope": [
+            "totem",
+            "support"
+          ]
+        }
+      },
+      {
+        "costs": [
+          {
+            "type": "payGold",
+            "count": 1
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1
+            }
+          },
+          "type": "searchAndShuffleIntoDeck",
+          "zone": "cementerio",
+          "count": 1,
+          "query": {
+            "type": "*"
+          },
+          "prompt": "Elige 1 carta de tu Cementerio para barajar en tu Mazo Castillo."
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "En tu Fase de Vigilia, una vez por turno, puedes pagar 1 Oro para barajar una carta de tu Cementerio en tu Mazo Castillo. Luego, roba 1 carta.",
+        "oncePerTurn": true,
+        "id_habilidad": "nuke_napu_barajar_robar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3955,
+    "nombre": "Teotihuacan",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/teotihuacan.webp",
+    "habilidad_texto_descriptivo": "Una vez por turno, puedes descartar una carta de tu Mano para barajar 3 cartas de tu Cementerio en tu Mazo Castillo.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "costs": [
+          {
+            "type": "discardCard",
+            "count": 1,
+            "prompt": "Descarta 1 carta de tu Mano."
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndShuffleIntoDeck",
+          "zone": "cementerio",
+          "count": 3,
+          "query": {
+            "type": "*"
+          },
+          "prompt": "Elige hasta 3 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+          "allowFewer": true
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Una vez por turno, puedes descartar una carta de tu Mano para barajar 3 cartas de tu Cementerio en tu Mazo Castillo.",
+        "oncePerTurn": true,
+        "id_habilidad": "teotihuacan_descartar_barajar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4082,
+    "nombre": "Totem de Guanaco",
+    "tipo": "Totem",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/totemdeguanaco.webp",
+    "habilidad_texto_descriptivo": "Mientras Tótem de Guanaco esté en juego, a tu oponente le cuesta 1 Oro más jugar cartas.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "reduceCost",
+          "target": {
+            "query": {
+              "type": [
+                "Aliado",
+                "Arma",
+                "Totem",
+                "Talisman"
+              ]
+            },
+            "controller": "opponent"
+          },
+          "modification": {
+            "stat": "coste_oro",
+            "value": 1
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Mientras Tótem de Guanaco esté en juego, a tu oponente le cuesta 1 Oro más jugar cartas.",
+        "id_habilidad": "totem_guanaco_aumentar_coste"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 5191,
+    "nombre": "Totem del Condor",
+    "tipo": "Totem",
+    "coste_oro": 6,
+    "imagen_url": "/img/store/cartas/totemdelcondor.webp",
+    "habilidad_texto_descriptivo": "Todos tus aliados son imbloqueables.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeyword",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "keyword": "unblockable"
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Todos tus aliados son imbloqueables.",
+        "id_habilidad": "totem_condor_imbloqueables"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6322,
+    "nombre": "Tótem de Ave",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/totemdeave.webp",
+    "habilidad_texto_descriptivo": "Cuando entra en juego, roba 2 cartas. Luego, descarta 1 carta. Puedes desterrar este Tótem para poner 2 cartas de tu Cementerio en la parte inferior de tu Mazo Castillo. Luego, puedes robar 1 carta.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "drawThenDiscard",
+          "drawCount": 2,
+          "discardCount": 1
+        },
+        "trigger": "onEnterPlay",
+        "description": "Cuando entra en juego, roba 2 cartas. Luego, descarta 1 carta.",
+        "id_habilidad": "totem_ave_robar_descartar"
+      },
+      {
+        "costs": [
+          {
+            "type": "banishSelf"
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1,
+              "optional": true
+            }
+          },
+          "type": "searchAndMoveToBottom",
+          "zone": "cementerio",
+          "count": 2,
+          "query": {
+            "type": "*"
+          },
+          "prompt": "Elige hasta 2 cartas de tu Cementerio para poner en la parte inferior de tu Mazo Castillo.",
+          "allowFewer": true
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Puedes desterrar este Tótem para poner 2 cartas de tu Cementerio en la parte inferior de tu Mazo Castillo. Luego, puedes robar 1 carta.",
+        "id_habilidad": "totem_ave_desterrar_fondo"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3007,
+    "nombre": "Melimoyu",
+    "tipo": "Totem",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/melimoyu.webp",
+    "habilidad_texto_descriptivo": "El primer Aliado que juegues en cada turno puede atacar cuando entra en juego.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToTriggeringCard",
+          "keyword": "canAttackOnEnterPlay",
+          "duration": "endOfTurn"
+        },
+        "trigger": "activatable",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "activeBoth": true,
+        "description": "El primer Aliado que juegues en cada turno puede atacar cuando entra en juego.",
+        "oncePerTurn": true,
+        "id_habilidad": "melimoyu_primer_aliado_furia",
+        "eventCondition": {
+          "type": "Aliado"
+        },
+        "listensForEvent": "onAllyEnterPlay",
+        "triggeringPlayer": "self",
+        "resolvesInstantly": true
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3204,
+    "nombre": "Totem de Perro",
+    "tipo": "Totem",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/totemdeperro2.webp",
+    "habilidad_texto_descriptivo": "Cuando entra en juego, cada jugador bota 2 cartas. Puedes destruir este Totem para desterrar 1 carta de un Cementerio. Si todos los Aliados que controlas son de la misma raza, puedes desterrar 1 carta adicional.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Rework",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "massMill",
+          "count": 2,
+          "target": "allPlayers"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Cuando entra en juego, cada jugador bota 2 cartas.",
+        "id_habilidad": "totem_perro_mill_todos"
+      },
+      {
+        "costs": [
+          {
+            "type": "destroySelf"
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "¿De qué Cementerio deseas desterrar?",
+          "options": [
+            {
+              "id": "banish_opp_graveyard",
+              "action": {
+                "then": {
+                  "effect": {
+                    "type": "chooseOne",
+                    "prompt": "Todos tus Aliados son de la misma raza: ¿deseas desterrar 1 carta adicional de un Cementerio?",
+                    "options": [
+                      {
+                        "id": "extra_banish_opp",
+                        "action": {
+                          "type": "chooseAndBanish",
+                          "count": 1,
+                          "prompt": "Elige 1 carta adicional del Cementerio oponente para desterrar.",
+                          "target": {
+                            "zone": "cementerio",
+                            "query": {
+                              "type": "*"
+                            },
+                            "controller": "opponent"
+                          },
+                          "canCancel": true
+                        },
+                        "condition": {
+                          "type": "playerHasInGraveyard",
+                          "amount": 1,
+                          "comparison": "greaterOrEqual",
+                          "controller": "opponent"
+                        },
+                        "description": "Desterrar 1 adicional del Cementerio oponente"
+                      },
+                      {
+                        "id": "extra_banish_self",
+                        "action": {
+                          "type": "chooseAndBanish",
+                          "count": 1,
+                          "prompt": "Elige 1 carta adicional de tu Cementerio para desterrar.",
+                          "target": {
+                            "zone": "cementerio",
+                            "query": {
+                              "type": "*"
+                            },
+                            "controller": "self"
+                          },
+                          "canCancel": true
+                        },
+                        "condition": {
+                          "type": "playerHasInGraveyard",
+                          "amount": 1,
+                          "comparison": "greaterOrEqual",
+                          "controller": "self"
+                        },
+                        "description": "Desterrar 1 adicional de tu Cementerio"
+                      },
+                      {
+                        "id": "extra_banish_none",
+                        "action": {},
+                        "description": "No desterrar adicional"
+                      }
+                    ]
+                  },
+                  "condition": {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "playerControls",
+                        "query": {
+                          "type": "Aliado"
+                        },
+                        "amount": 1,
+                        "comparison": "greaterOrEqual"
+                      },
+                      {
+                        "type": "or",
+                        "conditions": [
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Guerrero"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Sacerdote"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Bestia"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Chaman"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Heroe"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Eterno"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Dragon"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Faerie"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Titan"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Olimpico"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Caballero"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Defensor"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Desafiante"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Sombra"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Faraon"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Barbaro"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Xian"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Kami"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Oni"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Yokai"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Samurai"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Shinobi"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "type": "chooseAndBanish",
+                "count": 1,
+                "prompt": "Elige 1 carta del Cementerio oponente para desterrar.",
+                "target": {
+                  "zone": "cementerio",
+                  "query": {
+                    "type": "*"
+                  },
+                  "controller": "opponent"
+                },
+                "canCancel": true
+              },
+              "condition": {
+                "type": "playerHasInGraveyard",
+                "amount": 1,
+                "comparison": "greaterOrEqual",
+                "controller": "opponent"
+              },
+              "description": "Desterrar del Cementerio oponente"
+            },
+            {
+              "id": "banish_self_graveyard",
+              "action": {
+                "then": {
+                  "effect": {
+                    "type": "chooseOne",
+                    "prompt": "Todos tus Aliados son de la misma raza: ¿deseas desterrar 1 carta adicional de un Cementerio?",
+                    "options": [
+                      {
+                        "id": "extra_banish_opp",
+                        "action": {
+                          "type": "chooseAndBanish",
+                          "count": 1,
+                          "prompt": "Elige 1 carta adicional del Cementerio oponente para desterrar.",
+                          "target": {
+                            "zone": "cementerio",
+                            "query": {
+                              "type": "*"
+                            },
+                            "controller": "opponent"
+                          },
+                          "canCancel": true
+                        },
+                        "condition": {
+                          "type": "playerHasInGraveyard",
+                          "amount": 1,
+                          "comparison": "greaterOrEqual",
+                          "controller": "opponent"
+                        },
+                        "description": "Desterrar 1 adicional del Cementerio oponente"
+                      },
+                      {
+                        "id": "extra_banish_self",
+                        "action": {
+                          "type": "chooseAndBanish",
+                          "count": 1,
+                          "prompt": "Elige 1 carta adicional de tu Cementerio para desterrar.",
+                          "target": {
+                            "zone": "cementerio",
+                            "query": {
+                              "type": "*"
+                            },
+                            "controller": "self"
+                          },
+                          "canCancel": true
+                        },
+                        "condition": {
+                          "type": "playerHasInGraveyard",
+                          "amount": 1,
+                          "comparison": "greaterOrEqual",
+                          "controller": "self"
+                        },
+                        "description": "Desterrar 1 adicional de tu Cementerio"
+                      },
+                      {
+                        "id": "extra_banish_none",
+                        "action": {},
+                        "description": "No desterrar adicional"
+                      }
+                    ]
+                  },
+                  "condition": {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "playerControls",
+                        "query": {
+                          "type": "Aliado"
+                        },
+                        "amount": 1,
+                        "comparison": "greaterOrEqual"
+                      },
+                      {
+                        "type": "or",
+                        "conditions": [
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Guerrero"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Sacerdote"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Bestia"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Chaman"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Heroe"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Eterno"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Dragon"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Faerie"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Titan"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Olimpico"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Caballero"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Defensor"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Desafiante"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Sombra"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Faraon"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Barbaro"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Xian"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Kami"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Oni"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Yokai"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Samurai"
+                            }
+                          },
+                          {
+                            "type": "allControlledAlliesAre",
+                            "query": {
+                              "raza": "Shinobi"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "type": "chooseAndBanish",
+                "count": 1,
+                "prompt": "Elige 1 carta de tu Cementerio para desterrar.",
+                "target": {
+                  "zone": "cementerio",
+                  "query": {
+                    "type": "*"
+                  },
+                  "controller": "self"
+                },
+                "canCancel": true
+              },
+              "condition": {
+                "type": "playerHasInGraveyard",
+                "amount": 1,
+                "comparison": "greaterOrEqual",
+                "controller": "self"
+              },
+              "description": "Desterrar de tu Cementerio"
+            }
+          ]
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Puedes destruir este Totem para desterrar 1 carta de un Cementerio. Si todos los Aliados que controlas son de la misma raza, puedes desterrar 1 carta adicional.",
+        "id_habilidad": "totem_perro_desterrar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3804,
+    "nombre": "Aztlan",
+    "tipo": "Totem",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/aztlan.webp",
+    "habilidad_texto_descriptivo": "En tu Fase de Vigilia, una vez por turno, puedes generar 1 Oro para jugar Guerreros o Armas.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": 0,
+    "habilidades": [
+      {
+        "phase": "Principal",
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "Aztlán: ¿Para qué tipo de carta deseas generar 1 Oro?",
+          "options": [
+            {
+              "id": "aztlan_warrior_gold",
+              "action": {
+                "type": "generateRestrictedGold",
+                "count": 1,
+                "isTemporary": true,
+                "restriction": {
+                  "raza": "Guerrero",
+                  "type": "Aliado",
+                  "usage": "playOnly"
+                }
+              },
+              "description": "Generar 1 Oro para jugar Guerreros"
+            },
+            {
+              "id": "aztlan_weapon_gold",
+              "action": {
+                "type": "generateRestrictedGold",
+                "count": 1,
+                "isTemporary": true,
+                "restriction": {
+                  "type": "Arma",
+                  "usage": "playOnly"
+                }
+              },
+              "description": "Generar 1 Oro para jugar Armas"
+            }
+          ]
+        },
+        "trigger": "activatable",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "En tu Fase de Vigilia, una vez por turno, puedes generar 1 Oro para jugar Guerreros o Armas.",
+        "oncePerTurn": true,
+        "id_habilidad": "aztlan_generar_oro"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3042,
+    "nombre": "Duelo en el Monte",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/dueloenelmonte.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes jugar este Talismán en la declaracion de ataque oponente. Agrupa Los Aliados que controles. Luego, tu oponente bota 3 cartas",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "millCards",
+              "count": 3,
+              "target": "opponent"
+            }
+          },
+          "type": "regroupAlliesAndCount",
+          "target": {
+            "controller": "self"
+          }
+        },
+        "trigger": "onOpponentDeclareAttack",
+        "condition": {
+          "type": "isInZone",
+          "zone": "hand"
+        },
+        "description": "Sólo puedes jugar este Talismán en la declaracion de ataque oponente. Agrupa Los Aliados que controles. Luego, tu oponente bota 3 cartas.",
+        "id_habilidad": "duelo_monte_agrupar_botar",
+        "play_condition": {
+          "type": "isResponseCard"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3105,
+    "nombre": "Ah Puch",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/ahpuch.webp",
+    "habilidad_texto_descriptivo": "Destruye un Aliado que controles. Luego, puedes jugar un Aliado de tu Mano sin pagar su Coste con la misma Fuerza o el mismo Coste que el Aliado destruido.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Rework",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "searchAndPlayToDefense",
+              "prompt": "Puedes jugar un Aliado de tu Mano sin pagar su Coste con la misma Fuerza o el mismo Coste que el Aliado destruido.",
+              "canCancel": true,
+              "searchQuery": {
+                "or": [
+                  {
+                    "fuerza": {
+                      "value": {
+                        "fromContext": "resolvedCard.fuerza"
+                      },
+                      "operator": "=="
+                    }
+                  },
+                  {
+                    "coste_oro": {
+                      "value": {
+                        "fromContext": "resolvedCard.coste_oro"
+                      },
+                      "operator": "=="
+                    }
+                  }
+                ],
+                "type": "Aliado",
+                "zone": "hand"
+              }
+            }
+          },
+          "type": "destroyTarget",
+          "count": 1,
+          "prompt": "Elige un Aliado que controles para destruir.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Destruye un Aliado que controles. Luego, puedes jugar un Aliado de tu Mano sin pagar su Coste con la misma Fuerza o el mismo Coste que el Aliado destruido.",
+        "id_habilidad": "ah_puch_destruir_jugar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3189,
+    "nombre": "Robar el Fuego",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/robarelfuego2.webp",
+    "habilidad_texto_descriptivo": "Puedes jugar este Talismán desde tu Cementerio, si lo haces destiérralo. Destierra una carta del Cementerio oponente. Luego, baraja 2 cartas de tu Cementerio en tu Mazo Castillo.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "searchAndShuffleIntoDeck",
+              "zone": "cementerio",
+              "count": 2,
+              "query": {
+                "type": "*"
+              },
+              "prompt": "Elige 2 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+              "allowFewer": true
+            }
+          },
+          "type": "chooseAndBanish",
+          "count": 1,
+          "prompt": "Elige una carta del Cementerio oponente para desterrar.",
+          "target": {
+            "zone": "cementerio",
+            "query": {
+              "type": "*"
+            },
+            "controller": "opponent"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Destierra una carta del Cementerio oponente. Luego, baraja 2 cartas de tu Cementerio en tu Mazo Castillo.",
+        "id_habilidad": "robar_fuego_enter_play"
+      },
+      {
+        "costs": [
+          {
+            "type": "banishSelf"
+          },
+          {
+            "type": "payGold",
+            "count": 1
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "searchAndShuffleIntoDeck",
+              "zone": "cementerio",
+              "count": 2,
+              "query": {
+                "type": "*"
+              },
+              "prompt": "Elige 2 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+              "allowFewer": true
+            }
+          },
+          "type": "chooseAndBanish",
+          "count": 1,
+          "prompt": "Elige una carta del Cementerio oponente para desterrar.",
+          "target": {
+            "zone": "cementerio",
+            "query": {
+              "type": "*"
+            },
+            "controller": "opponent"
+          }
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "cementerio"
+        },
+        "description": "Puedes jugar este Talismán desde tu Cementerio, si lo haces destiérralo.",
+        "id_habilidad": "robar_fuego_from_graveyard"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4173,
+    "nombre": "Yanomami",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/yanomami.webp",
+    "habilidad_texto_descriptivo": "Destruye un Aliado oponente. Luego, tu oponente bota 2 cartas de su Mazo Castillo.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "millCards",
+              "count": 2,
+              "target": "opponent"
+            }
+          },
+          "type": "destroyTarget",
+          "count": 1,
+          "prompt": "Elige un Aliado oponente para destruir.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Destruye un Aliado oponente. Luego, tu oponente bota 2 cartas de su Mazo Castillo.",
+        "id_habilidad": "yanomami_destruir_botar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3665,
+    "nombre": "Desolacion de Kanilu",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/desolaciondekanilu.webp",
+    "habilidad_texto_descriptivo": "Los Aliados oponentes pierden 1 a la Fuerza por cada Aliado que controles hasta la Fase Final.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "reduceStrengthByControlledQueryCount",
+          "duration": "endOfTurn",
+          "targetQuery": {
+            "type": "Aliado"
+          },
+          "queryToCount": {
+            "type": "Aliado"
+          },
+          "statToReduce": "fuerza",
+          "valuePerCount": 1,
+          "targetController": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Los Aliados oponentes pierden 1 a la Fuerza por cada Aliado que controles hasta la Fase Final.",
+        "id_habilidad": "desolacion_kanilu_debuff"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3712,
+    "nombre": "Sombra Hambrienta",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/sombrahambrienta.webp",
+    "habilidad_texto_descriptivo": "Mira las 5 primeras cartas de tu Mazo Castillo. Puedes elegir un Aliado de ahí de Coste 2 o menos y jugarlo sin pagar su Coste. Baraja el resto en tu Mazo Castillo.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "revealTopAndPlayFree",
+          "count": 5,
+          "prompt": "Miras las 5 primeras cartas de tu Mazo Castillo. Puedes elegir un Aliado de Coste 2 o menos para jugar sin pagar su Coste:",
+          "canCancel": true,
+          "unselected": "shuffleBack",
+          "searchQuery": {
+            "cost": {
+              "value": 2,
+              "operator": "<="
+            },
+            "type": "Aliado"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Mira las 5 primeras cartas de tu Mazo Castillo. Puedes elegir un Aliado de ahí de Coste 2 o menos y jugarlo sin pagar su Coste. Baraja el resto en tu Mazo Castillo.",
+        "id_habilidad": "sombra_hambrienta_mirar_jugar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3904,
+    "nombre": "Subir El Volcan",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/subirelvolcan.webp",
+    "habilidad_texto_descriptivo": "Muestra las 4 primeras cartas de tu Mazo Castillo. Elige un Aliado y ponlo en tu Mano, pon el resto en tu Cementerio o en la parte inferior de tu Mazo Castillo en cualquier orden.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "Subir El Volcán: ¿Dónde pondrás las cartas restantes?",
+          "options": [
+            {
+              "id": "volcan_to_bottom",
+              "action": {
+                "type": "viewTopAndChooseConditionalToHand",
+                "choice": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "prompt": "Elige un Aliado para poner en tu Mano.",
+                  "optional": true,
+                  "destination": "hand"
+                },
+                "viewCount": 4,
+                "unselected": "moveToBottom"
+              },
+              "description": "Poner el resto en la parte inferior del Mazo Castillo"
+            },
+            {
+              "id": "volcan_to_graveyard",
+              "action": {
+                "type": "viewTopAndChooseConditionalToHand",
+                "choice": {
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "prompt": "Elige un Aliado para poner en tu Mano.",
+                  "optional": true,
+                  "destination": "hand"
+                },
+                "viewCount": 4,
+                "unselected": "moveToGraveyard"
+              },
+              "description": "Poner el resto en tu Cementerio"
+            }
+          ]
+        },
+        "trigger": "onEnterPlay",
+        "description": "Muestra las 4 primeras cartas de tu Mazo Castillo. Elige un Aliado y ponlo en tu Mano, pon el resto en tu Cementerio o en la parte inferior de tu Mazo Castillo en cualquier orden.",
+        "id_habilidad": "subir_volcan_elegir_destino"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3905,
+    "nombre": "Voladores Secretos",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/voladoressecretos.webp",
+    "habilidad_texto_descriptivo": "Destierra hasta 1 carta de cada tipo del Cementerio oponente.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseAndMoveByType",
+          "prompt": "Destierra hasta 1 carta de cada tipo del Cementerio oponente.",
+          "target": {
+            "zone": "cementerio",
+            "controller": "opponent"
+          },
+          "cardTypes": [
+            "Aliado",
+            "Arma",
+            "Talisman",
+            "Totem",
+            "Oro"
+          ],
+          "maxPerType": 1,
+          "minSelection": 0,
+          "destinationZone": "banish"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Destierra hasta 1 carta de cada tipo del Cementerio oponente.",
+        "id_habilidad": "voladores_secretos_desterrar_tipos"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4129,
+    "nombre": "Reduccion de Cabeza",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/reducciondecabeza.webp",
+    "habilidad_texto_descriptivo": "Baraja un Aliado oponente. Si controlas dos o mas razas, en vez de eso, baraja 2 Aliados oponentes en el Mazo Castillo de su dueño.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Vasallo",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "targetAndShuffleInModal",
+          "count": 1,
+          "prompt": "Elige 1 Aliado oponente para barajar en el Mazo Castillo de su dueño.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          },
+          "minCount": 1,
+          "canCancel": false
+        },
+        "trigger": "onEnterPlay",
+        "condition": {
+          "type": "controlsDistinctRaces",
+          "amount": 2,
+          "comparison": "less"
+        },
+        "description": "Baraja un Aliado oponente en el Mazo Castillo de su dueño.",
+        "id_habilidad": "reduccion_cabeza_1"
+      },
+      {
+        "effect": {
+          "type": "targetAndShuffleInModal",
+          "count": 2,
+          "prompt": "Controlas 2 o más razas: elige hasta 2 Aliados oponentes para barajar en el Mazo Castillo de su dueño.",
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "opponent"
+          },
+          "minCount": 1,
+          "canCancel": false
+        },
+        "trigger": "onEnterPlay",
+        "condition": {
+          "type": "controlsDistinctRaces",
+          "amount": 2,
+          "comparison": "greaterOrEqual"
+        },
+        "description": "Si controlas dos o más razas, baraja 2 Aliados oponentes en el Mazo Castillo de su dueño.",
+        "id_habilidad": "reduccion_cabeza_2"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4174,
+    "nombre": "Ch Ayin Na",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/chayinna.webp",
+    "habilidad_texto_descriptivo": "Baraja 5 cartas de tu Cementerio en tu Mazo Castillo. Luego, roba 1 carta.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1
+            }
+          },
+          "type": "searchAndShuffleIntoDeck",
+          "zone": "cementerio",
+          "count": 5,
+          "query": {
+            "type": "*"
+          },
+          "prompt": "Elige 5 cartas de tu Cementerio para barajar en tu Mazo Castillo.",
+          "allowFewer": true
+        },
+        "trigger": "onEnterPlay",
+        "description": "Baraja 5 cartas de tu Cementerio en tu Mazo Castillo. Luego, roba 1 carta.",
+        "id_habilidad": "ch_ayin_na_barajar_robar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4175,
+    "nombre": "Mascara del Sol",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/mascaradelsol.webp",
+    "habilidad_texto_descriptivo": "Sube un Oro en juego a la Mano de su dueño.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "returnGoldToHandInModal",
+          "count": 1,
+          "prompt": "Elige un Oro en juego para subir a la Mano de su dueño.",
+          "target": {
+            "zone": [
+              "goldReserve",
+              "paidGold"
+            ],
+            "query": {
+              "type": "Oro"
+            },
+            "controller": "any"
+          },
+          "minCount": 1,
+          "canCancel": false
+        },
+        "trigger": "onEnterPlay",
+        "description": "Sube un Oro en juego a la Mano de su dueño.",
+        "id_habilidad": "mascara_sol_subir_oro"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4176,
+    "nombre": "Anchancho",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/anchancho.webp",
+    "habilidad_texto_descriptivo": "Tu oponente destierra un Aliado que controle.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "forceOpponentToBanishCard",
+          "query": {
+            "type": "Aliado"
+          },
+          "prompt": "Elige un Aliado que controles para desterrar."
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente destierra un Aliado que controle.",
+        "id_habilidad": "anchancho_oponente_destierra"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4243,
+    "nombre": "Kakna",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/kakna2.webp",
+    "habilidad_texto_descriptivo": "Tu oponente descarta 2 cartas de su Mano. Luego, tu robas 1 carta.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1
+            }
+          },
+          "type": "forceOpponentDiscard",
+          "count": 2,
+          "prompt": "Elige 2 cartas de tu Mano para descartar."
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente descarta 2 cartas de su Mano. Luego, tú robas 1 carta.",
+        "id_habilidad": "kakna_descartar_robar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4296,
+    "nombre": "Rito del Dorado",
+    "tipo": "Talisman",
+    "coste_oro": 0,
+    "imagen_url": "/img/store/cartas/ritodeldorado.webp",
+    "habilidad_texto_descriptivo": "Busca 2 Oros en tu Mazo Castillo y ponlos en tu Mano. Luego, descarta 2 cartas de tu Mano.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "discardCard",
+              "count": 2,
+              "prompt": "Elige 2 cartas de tu Mano para descartar."
+            }
+          },
+          "type": "searchAndPutInHand",
+          "count": 2,
+          "prompt": "Elige 2 Oros de tu Mazo Castillo para poner en tu Mano.",
+          "searchQuery": {
+            "type": "Oro",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Busca 2 Oros en tu Mazo Castillo y ponlos en tu Mano. Luego, descarta 2 cartas de tu Mano.",
+        "id_habilidad": "rito_dorado_buscar_descartar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4245,
+    "nombre": "Pachamama",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/pachamama2.webp",
+    "habilidad_texto_descriptivo": "Busca un Aliado en tu Mazo Castillo y ponlo en tu Mano.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPutInHand",
+          "count": 1,
+          "prompt": "Elige un Aliado de tu Mazo Castillo para poner en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Busca un Aliado en tu Mazo Castillo y ponlo en tu Mano.",
+        "id_habilidad": "pachamama_buscar_aliado"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4298,
+    "nombre": "Huascar Y Atahualpa",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/huascaryatahualpa.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes jugar esta carta en Guerra de Talismanes. Los Aliados declarados bloqueadores que controles no pueden ser destruidos hasta la Fase Final.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantKeywordToAllMatching",
+          "target": {
+            "zone": [
+              "defense",
+              "attack"
+            ],
+            "query": {
+              "type": "Aliado",
+              "isBlocking": true
+            },
+            "controller": "self"
+          },
+          "keyword": "indestructible",
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Sólo puedes jugar esta carta en Guerra de Talismanes. Los Aliados declarados bloqueadores que controles no pueden ser destruidos hasta la Fase Final.",
+        "id_habilidad": "huascar_atahualpa_bloqueadores_indestructibles",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Guerra de Talismanes"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4304,
+    "nombre": "Xochi Yaoyolt",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/xochiyaoyolt.webp",
+    "habilidad_texto_descriptivo": "Hasta 2 Aliados que controles duplican su Fuerza hasta la Fase Final",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "grantMultipleEffectsToTargets",
+          "prompt": "Elige hasta 2 Aliados que controles para duplicar su fuerza hasta la Fase Final.",
+          "duration": "endOfTurn",
+          "maxCount": 2,
+          "minCount": 0,
+          "canCancel": true,
+          "baseEffects": [
+            {
+              "type": "doubleStrength"
+            }
+          ],
+          "targetQuery": {
+            "type": "Aliado",
+            "zone": "field",
+            "controller": "self"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Hasta 2 Aliados que controles duplican su Fuerza hasta la Fase Final.",
+        "id_habilidad": "xochi_yaoyolt_doblar_2"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4354,
+    "nombre": "Ix Chel",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/ixchel.webp",
+    "habilidad_texto_descriptivo": "Tu oponente elige entre descartar 2 cartas de su Mano o que tu robes 2 cartas.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Mega_real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "opponentChoice",
+          "prompt": "Ix Chel: Elige entre descartar 2 cartas de tu Mano o que tu oponente robe 2 cartas.",
+          "options": [
+            {
+              "id": "ix_chel_discard_2",
+              "action": {
+                "type": "discardCard",
+                "count": 2,
+                "prompt": "Elige 2 cartas de tu Mano para descartar."
+              },
+              "description": "Descartar 2 cartas de tu Mano"
+            },
+            {
+              "id": "ix_chel_opponent_draw_2",
+              "action": {
+                "type": "drawCards",
+                "count": 2,
+                "target": "opponent"
+              },
+              "description": "Tu oponente roba 2 cartas"
+            }
+          ]
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente elige entre descartar 2 cartas de su Mano o que tú robes 2 cartas.",
+        "id_habilidad": "ix_chel_elegir_descartar_robar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4487,
+    "nombre": "Auca",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/auca.webp",
+    "habilidad_texto_descriptivo": "En el momento que tu oponente juegue un Arma desde su mano, puedes jugar esta carta y mandar a su cementerio dicha Arma.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "annulTriggeringCard"
+        },
+        "trigger": "onOpponentPlayWeapon",
+        "description": "En el momento que tu oponente juegue un Arma desde su mano, puedes jugar esta carta y anularla.",
+        "id_habilidad": "auca_anular_arma",
+        "play_condition": {
+          "type": "isResponseCard"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4540,
+    "nombre": "Ix Chebel Yax",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/ixchebelyax.webp",
+    "habilidad_texto_descriptivo": "Puedes buscar un talismán en tu castillo y ponerlo en tu mano.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPutInHand",
+          "prompt": "Elige un Talismán de tu Mazo Castillo para poner en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Talisman",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Puedes buscar un talismán en tu castillo y ponerlo en tu mano.",
+        "id_habilidad": "ix_chebel_yax_buscar_talisman"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 5189,
+    "nombre": "Revolucion de los Objetos",
+    "tipo": "Talisman",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/revoluciondelosobjetos5.webp",
+    "habilidad_texto_descriptivo": "Busca una carta de Aliado en el Mazo Castillo y ponlo en juego en tu linea de defensa.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndPlayToDefense",
+          "prompt": "Elige un Aliado de tu Mazo Castillo para poner en tu Línea de Defensa.",
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Busca una carta de Aliado en el Mazo Castillo y ponlo en juego en tu línea de defensa.",
+        "id_habilidad": "revolucion_objetos_buscar_aliado",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Principal"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4740,
+    "nombre": "Ira del Nahual",
+    "tipo": "Talisman",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/iradelnahual.webp",
+    "habilidad_texto_descriptivo": "Todos tus Aliados ganan 2 a la fuerza hasta la Fase Final. (Carta Única).",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Rework",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "description": "Carta Única.",
+        "id_habilidad": "ira_nahual_unica",
+        "play_limitation": {
+          "type": "unique"
+        }
+      },
+      {
+        "effect": {
+          "type": "applyBuffToAllMatching",
+          "buffs": [
+            {
+              "stat": "fuerza",
+              "value": 2
+            }
+          ],
+          "target": {
+            "query": {
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "duration": "endOfTurn"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Todos tus Aliados ganan 2 a la fuerza hasta la Fase Final.",
+        "id_habilidad": "ira_nahual_buff_2"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4305,
+    "nombre": "Sacrificio Gladiatorio",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/sacrificiogladiatorio.webp",
+    "habilidad_texto_descriptivo": "Tu oponente bota 1 carta de su Mazo Castillo por cada Aliado que controle.",
+    "descripcion": null,
+    "expansion": "Cofradia",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "millCards",
+          "count": {
+            "type": "fromCardCount",
+            "query": {
+              "type": "Aliado",
+              "zone": "field",
+              "controller": "opponent"
+            }
+          },
+          "target": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente bota 1 carta de su Mazo Castillo por cada Aliado que controle.",
+        "id_habilidad": "sacrificio_gladiatorio_mill"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6323,
+    "nombre": "Cazar Bizontes",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/cazarbizontes.webp",
+    "habilidad_texto_descriptivo": "Puedes jugar este Talismán desde tu Cementerio. Si lo haces, destiérralo. Juega un Arma de Coste 4 o menos desde tu Cementerio sin pagar su Coste.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPlayFree",
+          "prompt": "Elige un Arma de Coste 4 o menos de tu Cementerio para jugar sin pagar su Coste.",
+          "canCancel": true,
+          "searchQuery": {
+            "cost": {
+              "value": 4,
+              "operator": "<="
+            },
+            "type": "Arma",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Juega un Arma de Coste 4 o menos desde tu Cementerio sin pagar su Coste.",
+        "id_habilidad": "cazar_bizontes_enter_play"
+      },
+      {
+        "costs": [
+          {
+            "type": "banishSelf"
+          },
+          {
+            "type": "payGold",
+            "count": 3
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "searchAndPlayFree",
+          "prompt": "Elige un Arma de Coste 4 o menos de tu Cementerio para jugar sin pagar su Coste.",
+          "canCancel": true,
+          "searchQuery": {
+            "cost": {
+              "value": 4,
+              "operator": "<="
+            },
+            "type": "Arma",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "cementerio"
+        },
+        "description": "Puedes jugar este Talismán desde tu Cementerio. Si lo haces, destiérralo.",
+        "id_habilidad": "cazar_bizontes_from_graveyard"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6324,
+    "nombre": "Rastrear",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/rastrear.webp",
+    "habilidad_texto_descriptivo": "Nombra un tipo de carta que no sea Oro. Busca hasta 2 cartas del tipo nombrado en el Mazo Castillo oponente y destiérralas.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "chooseOne",
+          "prompt": "Rastrear: Nombra un tipo de carta (que no sea Oro) para desterrar hasta 2 copias del Mazo Castillo oponente.",
+          "options": [
+            {
+              "id": "rastrear_aliado",
+              "action": {
+                "type": "chooseAndBanish",
+                "count": 2,
+                "prompt": "Elige hasta 2 cartas de tipo Aliado del Mazo Castillo oponente para desterrar.",
+                "target": {
+                  "zone": "mazoCastillo",
+                  "query": {
+                    "type": "Aliado"
+                  },
+                  "controller": "opponent"
+                },
+                "minCount": 0,
+                "canCancel": true,
+                "allowFewer": true
+              },
+              "description": "Aliado"
+            },
+            {
+              "id": "rastrear_arma",
+              "action": {
+                "type": "chooseAndBanish",
+                "count": 2,
+                "prompt": "Elige hasta 2 cartas de tipo Arma del Mazo Castillo oponente para desterrar.",
+                "target": {
+                  "zone": "mazoCastillo",
+                  "query": {
+                    "type": "Arma"
+                  },
+                  "controller": "opponent"
+                },
+                "minCount": 0,
+                "canCancel": true,
+                "allowFewer": true
+              },
+              "description": "Arma"
+            },
+            {
+              "id": "rastrear_totem",
+              "action": {
+                "type": "chooseAndBanish",
+                "count": 2,
+                "prompt": "Elige hasta 2 cartas de tipo Tótem del Mazo Castillo oponente para desterrar.",
+                "target": {
+                  "zone": "mazoCastillo",
+                  "query": {
+                    "type": "Totem"
+                  },
+                  "controller": "opponent"
+                },
+                "minCount": 0,
+                "canCancel": true,
+                "allowFewer": true
+              },
+              "description": "Tótem"
+            },
+            {
+              "id": "rastrear_talisman",
+              "action": {
+                "type": "chooseAndBanish",
+                "count": 2,
+                "prompt": "Elige hasta 2 cartas de tipo Talismán del Mazo Castillo oponente para desterrar.",
+                "target": {
+                  "zone": "mazoCastillo",
+                  "query": {
+                    "type": "Talisman"
+                  },
+                  "controller": "opponent"
+                },
+                "minCount": 0,
+                "canCancel": true,
+                "allowFewer": true
+              },
+              "description": "Talismán"
+            }
+          ]
+        },
+        "trigger": "onEnterPlay",
+        "description": "Nombra un tipo de carta que no sea Oro. Busca hasta 2 cartas del tipo nombrado en el Mazo Castillo oponente y destiérralas.",
+        "id_habilidad": "rastrear_nombrar_tipo"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6325,
+    "nombre": "Ataque Relámpago",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/ataquerelampago.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes jugar esta carta en tu Fase de Vigilia. Tu oponente bota 4 cartas. Luego, si dentro de las cartas botadas hay Aliados, destiérralos.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "banishMilledMatching",
+              "query": {
+                "type": "Aliado"
+              },
+              "target": "opponent"
+            }
+          },
+          "type": "millCards",
+          "count": 4,
+          "target": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Sólo puedes jugar esta carta en tu Fase de Vigilia. Tu oponente bota 4 cartas. Luego, si dentro de las cartas botadas hay Aliados, destiérralos.",
+        "id_habilidad": "ataque_relampago_botar_desterrar",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Principal"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6331,
+    "nombre": "Caza del Caribú",
+    "tipo": "Talisman",
+    "coste_oro": 2,
+    "imagen_url": "/img/store/cartas/cazadelcaribu.webp",
+    "habilidad_texto_descriptivo": "Si controlas menos Oros que tu oponente, jugar este Talismán te cuesta 1 Oro menos. Busca un Oro en tu Mazo Castillo y ponlo en tu Mano. Luego, puedes robar 1 carta.",
+    "descripcion": null,
+    "expansion": "La Ira del Nahual",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "reduceCost",
+          "target": "self",
+          "modification": {
+            "stat": "coste_oro",
+            "value": -1
+          }
+        },
+        "trigger": "continuous",
+        "condition": {
+          "type": "controlsLessGoldsThanOpponent"
+        },
+        "description": "Si controlas menos Oros que tu oponente, jugar este Talismán te cuesta 1 Oro menos.",
+        "id_habilidad": "caza_caribu_reducir_coste"
+      },
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "drawCards",
+              "count": 1,
+              "optional": true
+            }
+          },
+          "type": "searchAndPutInHand",
+          "count": 1,
+          "prompt": "Elige un Oro de tu Mazo Castillo para poner en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Oro",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Busca un Oro en tu Mazo Castillo y ponlo en tu Mano. Luego, puedes robar 1 carta.",
+        "id_habilidad": "caza_caribu_buscar_oro"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 5462,
+    "nombre": "Wang Mu Niang Niang",
+    "tipo": "Aliado",
+    "coste_oro": 4,
+    "imagen_url": "/img/store/cartas/wangmuniangniang2.webp",
+    "habilidad_texto_descriptivo": "Puedes desterrar este Aliado para destruir los Aliados en juego de igual o menor Fuerza que este Aliado",
+    "descripcion": null,
+    "expansion": "Espiritu de Dragon",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": 3,
+    "raza": "Xian",
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "costs": [
+          {
+            "type": "banishSelf"
+          }
+        ],
+        "phase": "Principal",
+        "effect": {
+          "type": "executeMassRemoval",
+          "target": {
+            "query": {
+              "type": "Aliado",
+              "fuerza": {
+                "value": {
+                  "fromSourceStat": "fuerza"
+                },
+                "operator": "<="
+              }
+            },
+            "controller": "any"
+          },
+          "destination": "cementerio"
+        },
+        "trigger": "activatable_with_costs",
+        "condition": {
+          "type": "isInZone",
+          "zone": "field"
+        },
+        "description": "Puedes desterrar este Aliado para destruir los Aliados en juego de igual o menor Fuerza que este Aliado",
+        "id_habilidad": "wang_mu_destruir_menor_igual"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3457,
+    "nombre": "Ao Guang",
+    "tipo": "Aliado",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/aoguang.webp",
+    "habilidad_texto_descriptivo": "Cuando este Aliado salga del juego. puedes jugar una Criatura de Coste 2 o menos desde tu Cementerio sin pagar su Coste.",
+    "descripcion": null,
+    "expansion": "Espiritu de Dragon",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": 3,
+    "raza": "Criaturas",
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPlayToDefense",
+          "prompt": "Elige una Criatura de Coste 2 o menos de tu Cementerio para poner en tu Línea de Defensa sin pagar su Coste.",
+          "canCancel": true,
+          "searchQuery": {
+            "raza": "Criaturas",
+            "type": "Aliado",
+            "zone": "cementerio",
+            "coste_oro": {
+              "value": 2,
+              "operator": "<="
+            }
+          }
+        },
+        "trigger": "onLeavePlay",
+        "description": "Cuando este Aliado salga del juego, puedes jugar una Criatura de Coste 2 o menos desde tu Cementerio sin pagar su Coste.",
+        "id_habilidad": "ao_guang_jugar_criatura_cementerio"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4434,
+    "nombre": "Entrenamiento En Pilares",
+    "tipo": "Talisman",
+    "coste_oro": 0,
+    "imagen_url": "/img/store/cartas/entrenamientoenpilares.webp",
+    "habilidad_texto_descriptivo": "Roba dos cartas de tu Castillo y descarta dos cartas de tu Mano.",
+    "descripcion": null,
+    "expansion": "Espiritu de Dragon",
+    "rareza": "Vasallo",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "drawThenDiscard",
+          "drawCount": 2,
+          "discardCount": 2
+        },
+        "trigger": "onEnterPlay",
+        "description": "Roba dos cartas de tu Castillo y descarta dos cartas de tu Mano.",
+        "id_habilidad": "entrenamiento_pilares_robar_descartar"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4279,
+    "nombre": "I Ching",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/iching.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes jugar este Talismán si controlas Aliados Xian. Busca un Talismán en tu Mazo Castillo y ponlo en tu Mano.",
+    "descripcion": null,
+    "expansion": "Espiritu de Dragon",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "searchAndPutInHand",
+          "prompt": "Elige un Talismán de tu Mazo Castillo para poner en tu Mano.",
+          "canCancel": true,
+          "searchQuery": {
+            "type": "Talisman",
+            "zone": "mazoCastillo"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Sólo puedes jugar este Talismán si controlas Aliados Xian. Busca un Talismán en tu Mazo Castillo y ponlo en tu Mano.",
+        "id_habilidad": "i_ching_buscar_talisman",
+        "play_condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "playerControls",
+              "query": {
+                "raza": "Xian",
+                "type": "Aliado"
+              },
+              "amount": 1,
+              "comparison": "greaterOrEqual"
+            },
+            {
+              "type": "allControlledAlliesAre",
+              "query": {
+                "raza": "Xian"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 3998,
+    "nombre": "Yue Tu",
+    "tipo": "Talisman",
+    "coste_oro": 1,
+    "imagen_url": "/img/store/cartas/yuetu.webp",
+    "habilidad_texto_descriptivo": "Para jugar esta carta debes barajar un Xian que controles en el Mazo Castillo de su dueño. Busca una carta de Coste 4 o menos en tu Cementerio y ponla en tu Mano.",
+    "descripcion": null,
+    "expansion": "Espiritu de Dragon",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "searchAndPutInHand",
+              "prompt": "Elige una carta de Coste 4 o menos de tu Cementerio para poner en tu Mano.",
+              "searchQuery": {
+                "zone": "cementerio",
+                "coste_oro": {
+                  "value": 4,
+                  "operator": "<="
+                }
+              }
+            }
+          },
+          "type": "targetAndShuffle",
+          "prompt": "Elige un Aliado de raza Xian que controles para barajar en el Mazo Castillo de su dueño.",
+          "target": {
+            "query": {
+              "raza": "Xian",
+              "type": "Aliado"
+            },
+            "controller": "self"
+          },
+          "requiresChoice": true
+        },
+        "trigger": "onEnterPlay",
+        "description": "Para jugar esta carta debes barajar un Xian que controles en el Mazo Castillo de su dueño. Busca una carta de Coste 4 o menos en tu Cementerio y ponla en tu Mano.",
+        "id_habilidad": "yue_tu_barajar_xian_buscar",
+        "play_condition": {
+          "type": "playerControls",
+          "query": {
+            "raza": "Xian",
+            "type": "Aliado"
+          },
+          "amount": 1,
+          "comparison": "greaterOrEqual"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6352,
+    "nombre": "Elixir de Dragón",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/elixirdedragon.webp",
+    "habilidad_texto_descriptivo": "Sólo puedes jugar este Talismán en tu Fase de Vigilia. Pon 1 Aliado de tu Cementerio en tu Mano. Luego, puedes jugar un Aliado de Coste 3 o menos de tu Mano sin pagar su coste.",
+    "descripcion": null,
+    "expansion": "Ragnarok",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "phase": "Principal",
+        "effect": {
+          "then": {
+            "effect": {
+              "type": "searchAndPlayToDefense",
+              "prompt": "Puedes jugar un Aliado de Coste 3 o menos de tu Mano sin pagar su coste.",
+              "canCancel": true,
+              "searchQuery": {
+                "type": "Aliado",
+                "zone": "hand",
+                "coste_oro": {
+                  "value": 3,
+                  "operator": "<="
+                }
+              },
+              "allowResolvedCard": true
+            }
+          },
+          "type": "searchAndPutInHand",
+          "prompt": "Elige 1 Aliado de tu Cementerio para poner en tu Mano.",
+          "canCancel": false,
+          "searchQuery": {
+            "type": "Aliado",
+            "zone": "cementerio"
+          }
+        },
+        "trigger": "onEnterPlay",
+        "description": "Sólo puedes jugar este Talismán en tu Fase de Vigilia. Pon 1 Aliado de tu Cementerio en tu Mano. Luego, puedes jugar un Aliado de Coste 3 o menos de tu Mano sin pagar su coste.",
+        "id_habilidad": "elixir_dragon_recuperar_jugar",
+        "play_condition": {
+          "type": "currentPhase",
+          "phase": "Principal"
+        }
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 6345,
+    "nombre": "Tesoro de Troll",
+    "tipo": "Oro",
+    "coste_oro": 0,
+    "imagen_url": "/img/store/cartas/tesorodetroll.webp",
+    "habilidad_texto_descriptivo": "Cuando entra en juego, si controlas 1 o más Aliados, puedes mirar las 4 cartas superiores de tu Mazo Castillo. Pon hasta 1 Oro en tu Mano y el resto en la parte inferior de tu Mazo Castillo en cualquier orden.",
+    "descripcion": null,
+    "expansion": "Ragnarok",
+    "rareza": "Común",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": 1,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "viewTopAndChooseConditionalToHand",
+          "choice": {
+            "query": {
+              "type": "Oro"
+            },
+            "prompt": "Elige hasta 1 Oro para poner en tu Mano. El resto irá en la parte inferior de tu Mazo Castillo.",
+            "optional": true,
+            "destination": "hand"
+          },
+          "viewCount": 4,
+          "unselected": "moveToBottom"
+        },
+        "trigger": "onEnterPlay",
+        "condition": {
+          "type": "playerControls",
+          "query": {
+            "type": "Aliado"
+          },
+          "amount": 1,
+          "comparison": "greaterOrEqual"
+        },
+        "description": "Cuando entra en juego, si controlas 1 o más Aliados, puedes mirar las 4 cartas superiores de tu Mazo Castillo. Pon hasta 1 Oro en tu Mano y el resto en la parte inferior de tu Mazo Castillo en cualquier orden.",
+        "id_habilidad": "tesoro_troll_mirar_4_oro"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4068,
+    "nombre": "Asaltar Santuario",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/asaltarsantuario.webp",
+    "habilidad_texto_descriptivo": "Gana el control de un Tótem o Arma oponente.",
+    "descripcion": null,
+    "expansion": "Ragnarok",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "gainControlOfWeaponOrTotem",
+          "prompt": "Asaltar Santuario: Elige un Arma o Tótem oponente para ganar su control.",
+          "duration": "permanent",
+          "canCancel": false
+        },
+        "trigger": "onEnterPlay",
+        "condition": {
+          "type": "playerControls",
+          "query": {
+            "type": [
+              "Arma",
+              "Totem"
+            ]
+          },
+          "amount": 1,
+          "comparison": "greaterOrEqual",
+          "controller": "opponent"
+        },
+        "description": "Gana el control de un Tótem o Arma oponente.",
+        "id_habilidad": "asaltar_santuario_ganar_control"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4488,
+    "nombre": "Forja de Enanos",
+    "tipo": "Talisman",
+    "coste_oro": 3,
+    "imagen_url": "/img/store/cartas/forjadeenanos.webp",
+    "habilidad_texto_descriptivo": "Tu oponente descarta cartas de su Castillo hasta que aparezca una carta Oro.",
+    "descripcion": null,
+    "expansion": "Ragnarok",
+    "rareza": "Cortesano",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "millUntilTypeMatch",
+          "target": "opponent",
+          "targetType": "Oro",
+          "destinationZone": "cementerio"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente descarta cartas de su Castillo hasta que aparezca una carta Oro.",
+        "id_habilidad": "forja_enanos_botar_hasta_oro"
+      }
+    ],
+    "tier": "muy bajo"
+  },
+  {
+    "id": 4596,
+    "nombre": "Los Eddas",
+    "tipo": "Talisman",
+    "coste_oro": 5,
+    "imagen_url": "/img/store/cartas/loseddas.webp",
+    "habilidad_texto_descriptivo": "Tu oponente se descarta de toda su Mano, luego este roba cuatro cartas.",
+    "descripcion": null,
+    "expansion": "Ragnarok",
+    "rareza": "Real",
+    "fecha_creacion": null,
+    "fuerza": null,
+    "raza": null,
+    "leyenda": null,
+    "danio": null,
+    "durabilidad": null,
+    "cantidad_generada": null,
+    "salud": null,
+    "habilidades": [
+      {
+        "effect": {
+          "type": "massDiscard",
+          "target": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Tu oponente se descarta de toda su Mano.",
+        "id_habilidad": "los_eddas_descartar_mano"
+      },
+      {
+        "effect": {
+          "type": "drawCards",
+          "count": 4,
+          "target": "opponent"
+        },
+        "trigger": "onEnterPlay",
+        "description": "Luego este roba cuatro cartas.",
+        "id_habilidad": "los_eddas_oponente_roba_4"
       }
     ],
     "tier": "muy bajo"

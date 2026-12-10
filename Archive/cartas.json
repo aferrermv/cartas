@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.7.2",
+    "pack_version": "3.7.3",
     "habilidades": []
   },
   {
@@ -104589,7 +104589,7 @@
     "rareza": "Real",
     "fecha_creacion": null,
     "fuerza": 2,
-    "raza": "Sin Raza",
+    "raza": "Licantropo",
     "leyenda": null,
     "danio": null,
     "durabilidad": null,

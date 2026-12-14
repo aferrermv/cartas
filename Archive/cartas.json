@@ -2773,7 +2773,7 @@
     "durabilidad": null,
     "cantidad_generada": 1,
     "salud": null,
-    "pack_version": "3.7.4",
+    "pack_version": "3.7.5",
     "habilidades": []
   },
   {
@@ -21029,8 +21029,8 @@
     "nombre": "Fergus Mor MacEric",
     "tipo": "Aliado",
     "coste_oro": 3,
-    "imagen_url": "/img/daana/fergusmormaceric538.webp",
-    "habilidad_texto_descriptivo": "Mientras Fergus Mor MacEric esté en juego, tus demas Aliados de raza Defensor son Imbloqueables y pueden atacar el turno que entran en juego. ",
+    "imagen_url": "/img/daana/fergusmormaceric53.webp",
+    "habilidad_texto_descriptivo": "Mientras Fergus Mor MacEric esté en juego, todos tus Aliados de raza Defensor son Imbloqueables y pueden atacar el turno que entran en juego. ",
     "descripcion": null,
     "expansion": "Hijos De Daana",
     "rareza": "Común",
@@ -50605,7 +50605,7 @@
     "tipo": "Aliado",
     "coste_oro": 3,
     "imagen_url": "/img/store/cartas/fergusmormacericshogun5.webp",
-    "habilidad_texto_descriptivo": "Mientras Fergus Mor MacEric esté en juego, tus demas Aliados de raza Defensor son Imbloqueables y pueden atacar el turno que entran en juego. ",
+    "habilidad_texto_descriptivo": "Mientras Fergus Mor MacEric esté en juego, todos tus Aliados de raza Defensor son Imbloqueables y pueden atacar el turno que entran en juego. ",
     "descripcion": null,
     "expansion": "Hijos De Daana",
     "rareza": "Común",
@@ -140376,23 +140376,31 @@
     "cantidad_generada": null,
     "salud": null,
     "habilidades": [
-      {
-        "phase": "Ataque",
-        "effect": {
-          "type": "searchAndPlayToDefense",
-          "prompt": "Elige un Aliado de tu Cementerio para ponerlo en tu Línea de Ataque.",
-          "canCancel": true,
-          "searchQuery": {
-            "type": "Aliado",
-            "zone": "cementerio"
-          },
-          "destinationZone": "attack",
-          "playToAttackLineAsDeclared": true
-        },
-        "trigger": "onEnterPlay",
-        "id_habilidad": "hunos_reanimate_attack"
-      }
-    ],
+  {
+    "phase": "Ataque",
+    "play_condition": {
+      "type": "playerHasInGraveyard",
+      "query": {
+        "type": "Aliado"
+      },
+      "amount": 1,
+      "comparison": "greaterOrEqual"
+    },
+    "effect": {
+      "type": "searchAndPlayPayingCost",
+      "prompt": "Elige un Aliado de tu Cementerio para ponerlo en tu Línea de Ataque.",
+      "canCancel": true,
+      "searchQuery": {
+        "type": "Aliado",
+        "zone": "cementerio"
+      },
+      "destinationZone": "attack",
+      "playToAttackLineAsDeclared": true
+    },
+    "trigger": "onEnterPlay",
+    "id_habilidad": "hunos_reanimate_attack"
+  }
+],
     "tier": "muy bajo"
   },
   {
